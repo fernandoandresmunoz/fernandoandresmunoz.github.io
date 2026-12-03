@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const colors = ["#ff8a3d", "#4da3ff", "#52e19b", "#ff5d8f", "#ffc857", "#38bdf8", "#b78cff", "#fb7185", "#a3e635", "#f472b6"];
-const state = {view:"daily",sourceId:82,range:"7d", gran:"dia", selectedId:null, activeIds:[], rankTab:"a", customFrom:null, customTo:null,ciK:1.5,sentSort:"negative",sentLimit:12};
+const state = {view:"daily",sourceId:82,range:"7d", gran:"dia", selectedId:null, activeIds:[], rankTab:"a", customFrom:null, customTo:null,ciK:1.5,sentSort:"negative",sentLimit:12,headlinePage:0,includeCurrentMonth:false};
 let sources = [], currentSource = null, days = [], months = [], rolling24h = null, previous24h = null, articlesById = new Map(), entities = [];
 const now = new Date();
 const startOfDay = date => new Date(date.getFullYear(), date.getMonth(), date.getDate());
@@ -71,24 +71,27 @@ function renderPills() {
 }
 function renderChart() {
   const svg=$("main-svg"),W=640,H=220,PL=38,PR=14,PT=14,PB=26,cw=W-PL-PR,ch=H-PT-PB;
+  $("monthly-chart-toggle").style.display="none";
   if(state.view==="monthly"){
-    const labels=months,shown=entities.filter(entity=>state.activeIds.includes(entity.id)),xAt=i=>labels.length===1?PL+cw/2:PL+(i/(labels.length-1))*cw;
-    $("chart-title").textContent="Tendencia mes a mes";$("chart-sub").textContent=months.at(-1)?.month===dayKey(now).slice(0,7)?"Apariciones por mes · el mes actual está parcial":"Apariciones por mes · ranking de la API";
-    const max=Math.max(1,...shown.flatMap(entity=>entity.mentions)),yAt=value=>PT+ch-value/max*ch;
+    const currentMonth=dayKey(now).slice(0,7),hasCurrentMonth=months.some(month=>month.month===currentMonth),labels=months.filter(month=>state.includeCurrentMonth||!hasCurrentMonth||month.month!==currentMonth),labelIndexes=labels.map(month=>months.indexOf(month)),shown=entities.filter(entity=>state.activeIds.includes(entity.id)),xAt=i=>labels.length===1?PL+cw/2:PL+(i/(labels.length-1))*cw;
+    $("monthly-chart-toggle").style.display=hasCurrentMonth?"inline-flex":"none";$("include-current-month").checked=state.includeCurrentMonth;
+    $("chart-title").textContent="Tendencia mes a mes";$("chart-sub").textContent=hasCurrentMonth&&!state.includeCurrentMonth?"Apariciones por mes · solo meses completos":hasCurrentMonth?"Apariciones por mes · incluye el mes actual parcial":"Apariciones por mes · ranking de la API";
+    const max=Math.max(1,...shown.flatMap(entity=>labelIndexes.map(index=>entity.mentions[index]||0))),yAt=value=>PT+ch-value/max*ch;
     let html="";[0,.25,.5,.75,1].forEach(f=>{const y=PT+ch*(1-f);html+=`<line x1="${PL}" y1="${y}" x2="${W-PR}" y2="${y}" stroke="var(--line)" opacity=".55"/>`;});
     html+=`<text x="${PL-8}" y="${PT+6}" text-anchor="end" fill="var(--mute)" font-size="10">${max}</text><text x="${PL-8}" y="${PT+ch+3}" text-anchor="end" fill="var(--mute)" font-size="10">0</text>`;
-    shown.forEach(entity=>{const points=entity.mentions.map((value,i)=>`${xAt(i)},${yAt(value)}`).join(" ");html+=`<polyline points="${points}" fill="none" stroke="${entity.color}" stroke-width="${entity.id===state.selectedId?3:2}" stroke-linecap="round" stroke-linejoin="round"/>`;});
+    shown.forEach(entity=>{const points=labelIndexes.map((index,i)=>`${xAt(i)},${yAt(entity.mentions[index]||0)}`).join(" ");html+=`<polyline points="${points}" fill="none" stroke="${entity.color}" stroke-width="${entity.id===state.selectedId?3:2}" stroke-linecap="round" stroke-linejoin="round"/>`;});
     labels.forEach((month,i)=>{const anchor=i===0?"start":i===labels.length-1?"end":"middle";html+=`<text x="${xAt(i)}" y="${H-6}" text-anchor="${anchor}" fill="var(--mute)" font-size="10">${esc(monthLabel(month.month))}</text>`;});
     svg.innerHTML=html;renderPills();return;
   }
-  const chosen=selectedDays(), buckets=state.gran==="semana"?Array.from({length:Math.ceil(chosen.length/7)},(_,i)=>chosen.slice(i*7,(i+1)*7)):chosen.map(day=>[day]), labels=buckets.map(bucket=>bucket[0]);
+  const chosen=selectedDays().filter(day=>day.date!==dayKey(now)), buckets=state.gran==="semana"?Array.from({length:Math.ceil(chosen.length/7)},(_,i)=>chosen.slice(i*7,(i+1)*7)):chosen.map(day=>[day]), labels=buckets.map(bucket=>bucket[0]);
   const xAt=i=>labels.length===1?PL+cw/2:PL+(i/(labels.length-1))*cw, shown=entities.filter(entity=>state.activeIds.includes(entity.id));
   $("chart-title").textContent="Tendencia de entidades";
-  $("chart-sub").textContent=`Apariciones informadas por la API · ${state.gran==="dia"?"por día":"por semana"}`;
+  $("chart-sub").textContent=`Apariciones informadas por la API · ${state.gran==="dia"?"por día":"por semana"} · hasta ayer`;
   const valueAt=(entity,index)=>buckets[index].reduce((sum,day)=>sum+Number((day.ranking_entidades||[]).find(item=>rankId(item)===entity.id)?.apariciones||0),0);
   const max=Math.max(1,...shown.flatMap(entity=>labels.map((_,i)=>valueAt(entity,i)))),yAt=value=>PT+ch-value/max*ch;
   let html="";[0,.25,.5,.75,1].forEach(f=>{const y=PT+ch*(1-f);html+=`<line x1="${PL}" y1="${y}" x2="${W-PR}" y2="${y}" stroke="var(--line)" opacity=".55"/>`;});
   html+=`<text x="${PL-8}" y="${PT+6}" text-anchor="end" fill="var(--mute)" font-size="10">${max}</text><text x="${PL-8}" y="${PT+ch+3}" text-anchor="end" fill="var(--mute)" font-size="10">0</text>`;
+  if(!labels.length){html+=`<text x="${PL+cw/2}" y="${PT+ch/2}" text-anchor="middle" fill="var(--mute)" font-size="12">No hay días completos anteriores en este período</text>`;svg.innerHTML=html;renderPills();return;}
   shown.forEach(entity=>{const points=labels.map((_,i)=>`${xAt(i)},${yAt(valueAt(entity,i))}`).join(" ");html+=`<polyline points="${points}" fill="none" stroke="${entity.color}" stroke-width="${entity.id===state.selectedId?3:2}" stroke-linecap="round" stroke-linejoin="round"/>`;if(labels.length===1)html+=`<circle cx="${xAt(0)}" cy="${yAt(valueAt(entity,0))}" r="4" fill="${entity.color}"/>`;});
   const tickStep=Math.max(1,Math.ceil((labels.length-1)/6));
   const tickIndexes=labels.map((_,i)=>i).filter(i=>i%tickStep===0||i===labels.length-1);
@@ -102,18 +105,28 @@ function renderRanking() {
   $("rlist").querySelectorAll("[data-id]").forEach(row=>row.onclick=()=>selectEntity(row.dataset.id));$("btn-all").textContent="Ver todas las entidades →";
 }
 function sectionOf(article) {const match=(article.link||"").match(/\/noticias\/([^/]+)\//i);return match?match[1].toLowerCase():"Emol";}
+function highlightEntity(title,name) {
+  const text=String(title||"Titular sin título");
+  if(!name)return esc(text);
+  const pattern=new RegExp(`(${String(name).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")})`,"giu");
+  return text.split(pattern).map(part=>part.toLocaleLowerCase()===String(name).toLocaleLowerCase()?`<mark class="entity-hit">${esc(part)}</mark>`:esc(part)).join("");
+}
 function renderHeadlines() {
   if(state.view==="monthly"){
-    $("hl-title").textContent="Entidades clave por mes";$("hl-sub").textContent="Top 5 de cada mes, según el ranking de OneSource";
+    $("headline-pager").innerHTML="";
+    $("hl-title").textContent="Entidades clave por mes";$("hl-sub").textContent="Top 8 de cada mes, según el ranking de OneSource";
     $("hlist").classList.add("month-grid");
-    $("hlist").innerHTML=months.map(month=>`<article class="month-card"><h3>${esc(monthLabel(month.month))}</h3><small>${Number(month.count||0).toLocaleString("es-CL")} titulares${month.month===dayKey(now).slice(0,7)?" · mes en curso (parcial)":""}</small><ol>${(month.ranking_entidades||[]).slice(0,5).map(item=>`<li data-entity="${esc(rankId(item))}"><span>${esc(item.entidad)}</span><b>${Number(item.apariciones||0).toLocaleString("es-CL")}</b></li>`).join("")||"<li class=\"empty\">Sin entidades</li>"}</ol></article>`).join("")||`<p class="ps">No hay datos mensuales disponibles desde agosto de 2026.</p>`;
+    $("hlist").innerHTML=months.map(month=>`<article class="month-card"><h3>${esc(monthLabel(month.month))}</h3><small>${Number(month.count||0).toLocaleString("es-CL")} titulares${month.month===dayKey(now).slice(0,7)?" · mes en curso (parcial)":""}</small><ol>${(month.ranking_entidades||[]).slice(0,8).map(item=>`<li data-entity="${esc(rankId(item))}"><span>${esc(item.entidad)}</span><b>${Number(item.apariciones||0).toLocaleString("es-CL")}</b></li>`).join("")||"<li class=\"empty\">Sin entidades</li>"}</ol></article>`).join("")||`<p class="ps">No hay datos mensuales disponibles desde agosto de 2026.</p>`;
     $("hlist").querySelectorAll("[data-entity]").forEach(row=>row.onclick=()=>selectEntity(row.dataset.entity));
     return;
   }
   $("hlist").classList.remove("month-grid");
   const selected=entities.find(entity=>entity.id===state.selectedId),list=(selected?selected.articles:selectedDays().flatMap(day=>day.articles||[])).slice().sort((a,b)=>(articleDate(b)?.getTime()||0)-(articleDate(a)?.getTime()||0));
   $("hl-title").textContent=selected?`Titulares con ${selected.name}`:"Titulares recientes";$("hl-sub").textContent=selected?"Noticias asociadas a esta entidad según la API":"Artículos incluidos en los días consultados";
-  $("hlist").innerHTML=list.slice(0,30).map(article=>{const date=articleDate(article),link=article.link&&/^https?:\/\//i.test(article.link)?article.link:"#";return `<div class="hrow"><span class="hdate">${date&&!Number.isNaN(date.getTime())?esc(dateLabel(date)):"—"}</span><span class="hsec">${esc(sectionOf(article))}</span><div class="htitle"><a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(article.title||"Titular sin título")}</a></div><span class="hsent neu">${esc(currentSource?.source||"Noticias")}</span></div>`;}).join("")||`<p class="ps">No hay titulares asociados en este período.</p>`;
+  const pageSize=10,pageCount=Math.ceil(list.length/pageSize);state.headlinePage=Math.min(state.headlinePage,Math.max(0,pageCount-1));const start=state.headlinePage*pageSize;
+  $("hlist").innerHTML=list.slice(start,start+pageSize).map(article=>{const date=articleDate(article),link=article.link&&/^https?:\/\//i.test(article.link)?article.link:"#";return `<div class="hrow"><span class="hdate">${date&&!Number.isNaN(date.getTime())?esc(dateLabel(date)):"—"}</span><span class="hsec">${esc(sectionOf(article))}</span><div class="htitle"><a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${highlightEntity(article.title,selected?.name)}</a></div><span class="hsent neu">${esc(currentSource?.source||"Noticias")}</span></div>`;}).join("")||`<p class="ps">No hay titulares asociados en este período.</p>`;
+  const pager=$("headline-pager");pager.innerHTML=list.length>pageSize?`<span class="headline-page-info">${start+1}–${Math.min(start+pageSize,list.length)} de ${list.length}</span><div class="headline-page-actions"><button type="button" data-page="prev" ${state.headlinePage===0?"disabled":""}>← Anterior</button><span>Página ${state.headlinePage+1} de ${pageCount}</span><button type="button" data-page="next" ${state.headlinePage>=pageCount-1?"disabled":""}>Siguiente →</button></div>`:"";
+  pager.querySelectorAll("button[data-page]").forEach(button=>button.onclick=()=>{state.headlinePage+=button.dataset.page==="next"?1:-1;renderHeadlines();});
 }
 function sentimentArticles(){return selectedDays().flatMap(day=>day.articles||[]).map(article=>({...article,score:Number(article.score_sentimiento)})).filter(article=>Number.isFinite(article.score));}
 function sentimentClass(article){const label=String(article.sentimiento_predicho||"").toUpperCase();return ["NEG","NEU","POS"].includes(label)?label:"—";}
@@ -173,7 +186,7 @@ function renderKPIs() {
   const [from,to]=rangeBounds();$("drange").textContent=state.range==="hoy"?"Últimas 24 horas":`${dateLabel(from)} – ${dateLabel(to)}`;
 }
 function renderAll() {const sentiment=state.view==="sentiment";$("sentiment-view").style.display=sentiment?"block":"none";$("main-grid").style.display=sentiment?"none":"";$("headlines").style.display=sentiment?"none":"";$("kpis").style.display=sentiment?"none":"";$("page-title").innerHTML=sentiment?'Sentimiento, <em>qué tono tienen las noticias.</em>':'Noticias, <em>quién sale en ellas.</em>';$("page-lead").textContent=sentiment?'Una vista independiente para explorar los scores, las categorías y su evolución, tal como los entrega la API.':'Las entidades que la API reconoce en los titulares de Emol y cómo cambian sus apariciones.';$("data-note").textContent=sentiment?'Los scores y las categorías POS, NEU y NEG se leen desde los datos entregados por la API de artículos. Los gráficos y medidas resumen esos valores.':'Entidades y apariciones provienen de las APIs existentes de OneSource. Vista mensual desde agosto de 2026.';if(sentiment){renderSentiment();return;}entities=state.view==="monthly"?buildMonthlyEntities():buildEntities();if(!entities.some(entity=>entity.id===state.selectedId))state.selectedId=entities[0]?.id||null;state.activeIds=state.activeIds.filter(id=>entities.some(entity=>entity.id===id));if(!state.activeIds.length)state.activeIds=entities.slice(0,5).map(entity=>entity.id);renderKPIs();renderChart();renderRanking();renderHeadlines();}
-function selectEntity(id){state.selectedId=id;if(!state.activeIds.includes(id))state.activeIds=[...state.activeIds.slice(-4),id];renderAll();}
+function selectEntity(id){state.selectedId=id;state.headlinePage=0;if(!state.activeIds.includes(id))state.activeIds=[...state.activeIds.slice(-4),id];renderAll();}
 function openModal(){const body=$("modal-body");body.innerHTML=entities.map((entity,i)=>`<div class="rrow${entity.id===state.selectedId?" on":""}" data-id="${esc(entity.id)}"><span class="rnum">${i+1}</span><span class="rn">${esc(entity.name)}</span>${miniSpark(entity.mentions,entity.color)}<span class="rcnt">${entity.total}</span><span class="rchg">${entity.delta===null?"nuevo":`${entity.delta>0?"+":""}${entity.delta}%`}</span></div>`).join("");body.querySelectorAll("[data-id]").forEach(row=>row.onclick=()=>{selectEntity(row.dataset.id);$("modal-bg").classList.remove("open");});$("modal-bg").classList.add("open");}
 
 $("rng-seg").onclick=event=>{const button=event.target.closest("button");if(!button)return;state.range=button.dataset.r;$("rng-seg").querySelectorAll("button").forEach(item=>item.classList.toggle("on",item===button));$("custom-bar").classList.toggle("open",state.range==="custom");renderAll();};
@@ -181,6 +194,7 @@ $("f-src").onchange=event=>{state.sourceId=Number(event.target.value);currentSou
 $("view-seg").onclick=event=>{const button=event.target.closest("button");if(!button)return;state.view=button.dataset.view;$("view-seg").querySelectorAll("button").forEach(item=>item.classList.toggle("on",item===button));$("range-controls").style.display=state.view!=="monthly"?"flex":"none";$("daily-controls").style.display=state.view==="daily"?"flex":"none";$("custom-bar").style.display=state.view!=="monthly"&&state.range==="custom"?"flex":"none";renderAll();};
 $("ci-minus").onclick=()=>{state.ciK=Math.max(.25,Math.round((state.ciK-.25)*100)/100);renderSentiment();};$("ci-plus").onclick=()=>{state.ciK=Math.min(4,Math.round((state.ciK+.25)*100)/100);renderSentiment();};
 $("sent-sort").onchange=event=>{state.sentSort=event.target.value;renderSentimentTable(sentimentArticles());};$("sent-limit").onchange=event=>{state.sentLimit=Number(event.target.value);renderSentimentTable(sentimentArticles());};
+$("include-current-month").onchange=event=>{state.includeCurrentMonth=event.target.checked;renderChart();};
 $("gran-seg").onclick=event=>{const button=event.target.closest("button");if(!button)return;state.gran=button.dataset.g;$("gran-seg").querySelectorAll("button").forEach(item=>item.classList.toggle("on",item===button));renderChart();};
 $("rank-seg").onclick=event=>{const button=event.target.closest("button");if(!button)return;state.rankTab=button.dataset.rk;$("rank-seg").querySelectorAll("button").forEach(item=>item.classList.toggle("on",item===button));renderRanking();};
 $("f-sec").disabled=true;

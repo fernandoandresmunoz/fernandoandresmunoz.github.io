@@ -17,7 +17,7 @@ PAGE_SIZE = 300
 RANK_LIMIT = int(os.environ.get("NEWS_RANK_LIMIT", "50"))
 API_ORIGIN = os.environ.get("NEWS_API_ORIGIN", "http://192.168.1.22").rstrip("/")
 ARTICLES_API = os.environ.get("NEWS_ARTICLES_API", api.BASE.rstrip("/")).rstrip("/")
-SOURCES = [(82, "Emol"), (107, "Radio Bío-Bío")]
+SOURCES = [(82, "Emol"), (107, "Radio Bío-Bío"), (108, "Infobae")]
 OUTPUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "noticias", "data.json")
 
 

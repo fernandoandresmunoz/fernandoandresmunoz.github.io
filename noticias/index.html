@@ -139,6 +139,15 @@ h1 em{font-style:italic;font-weight:500;background:linear-gradient(100deg,var(--
 .hlist{display:flex;flex-direction:column}
 .hrow{display:grid;grid-template-columns:64px 86px 1fr auto;align-items:center;gap:12px;padding:12px 6px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 .hrow:last-child{border-bottom:0}
+.monthly-chart-toggle{display:none;align-items:center;gap:7px;color:var(--mute);font-size:11px;white-space:nowrap}
+.monthly-chart-toggle input{accent-color:var(--acc);cursor:pointer}
+.chart-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.headline-pager{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 6px 2px;color:var(--mute);font-size:12px}
+.headline-page-actions{display:flex;align-items:center;gap:10px}
+.headline-page-actions button{border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:transparent;color:var(--ink);font:600 12px Inter,sans-serif;cursor:pointer}
+.headline-page-actions button:hover:not(:disabled){border-color:var(--acc);background:var(--hov)}
+.headline-page-actions button:disabled{opacity:.45;cursor:default}
+@media(max-width:540px){.headline-pager{align-items:flex-start;flex-direction:column}.headline-page-actions{width:100%;justify-content:space-between}}
 .month-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
 .month-card{border:1px solid var(--line);border-radius:14px;background:var(--card2);padding:14px}
 .month-card h3{font:700 15px Fraunces,Georgia,serif;text-transform:capitalize}
@@ -192,6 +201,7 @@ h1 em{font-style:italic;font-weight:500;background:linear-gradient(100deg,var(--
 .hsec{display:inline-flex;justify-content:center;padding:3px 9px;border-radius:6px;background:var(--card2);border:1px solid var(--line);color:var(--mute);font:600 11px Inter,sans-serif;white-space:nowrap}
 .htitle{font:500 14px/1.35 Inter,sans-serif;color:var(--ink)}
 .htitle a{color:inherit;text-decoration:none}.htitle a:hover{color:var(--acc)}
+.htitle mark.entity-hit{color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,transparent);border-radius:4px;padding:0 2px;font-weight:700}
 .hsent{font:700 11px Inter,sans-serif;white-space:nowrap}
 .hsent.neg{color:var(--up)}.hsent.pos{color:var(--dn)}.hsent.neu{color:var(--mute)}
 
@@ -345,7 +355,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 44px;colo
           <div class="pt" id="chart-title">Tendencia de entidades</div>
           <div class="ps" id="chart-sub">Menciones por día · elige hasta 5</div>
         </div>
-        <span class="opt"><span id="source-label">Emol</span> · API de ranking</span>
+        <div class="chart-tools"><label class="monthly-chart-toggle" id="monthly-chart-toggle"><input type="checkbox" id="include-current-month"> Incluir mes actual</label><span class="opt"><span id="source-label">Emol</span> · API de ranking</span></div>
       </div>
 
       <div class="chart-box" id="chart-box">
@@ -384,6 +394,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 44px;colo
 
     </div>
     <div class="hlist" id="hlist"></div>
+    <div class="headline-pager" id="headline-pager"></div>
   </section>
 
   <p class="wire-note" id="data-note">Entidades y apariciones entregadas por la API existente de ranking de noticias.</p>
