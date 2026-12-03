@@ -42,6 +42,11 @@ PY="$DIR/venv/bin/python3"
 echo "Generando libros..."
 "$PY" script_generator.py
 
+echo "Actualizando titulares de Emol..."
+if ! "$PY" actualizar_noticias.py; then
+  echo "No pude actualizar Noticias; conservo el último archivo disponible."
+fi
+
 # No publicar si algo salió mal y el resultado quedó casi vacío
 MIN_LIBROS="${MIN_LIBROS:-50}"
 if ! "$PY" -c 'import json, sys; sys.exit(0 if json.load(open("libros.json"))["total"] >= int(sys.argv[1]) else 1)' "$MIN_LIBROS"; then
@@ -50,7 +55,7 @@ if ! "$PY" -c 'import json, sys; sys.exit(0 if json.load(open("libros.json"))["t
 fi
 
 # Solo lo publicable (nunca venv ni .env). -A incluye las imágenes nuevas y las borradas.
-git add -A -- *.json *.html sitemap.xml robots.txt imagenes producto detalle
+git add -A -- *.json *.html sitemap.xml robots.txt imagenes producto detalle noticias
 if git diff --cached --quiet; then
   echo "Sin cambios; nada que publicar."
   exit 0

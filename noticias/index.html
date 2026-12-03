@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>Noticias | Páginas &amp; Precios · Quién sale en ellas</title>
+<meta name="description" content="Las entidades más mencionadas en titulares de prensa chilena y cómo cambian en el tiempo.">
+<link rel="canonical" href="https://fernandoandresmunoz.github.io/noticias">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag.js?id=G-CJRB34M9L8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CJRB34M9L8');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,800;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0f17;--card:#121a28;--card2:#172235;--hov:#1a253a;--ink:#e9eef7;--mute:#8d99ae;--line:#223048;--acc:#ff6b3d;--acc2:#ffc857;--pr:#52e19b;--onacc:#fff;--up:#f87171;--dn:#4ade80;--fl:#94a3b8;--tip:#0b0f17}
+@media (prefers-color-scheme:light){:root{--bg:#f3f5f9;--card:#fff;--card2:#f8fafc;--hov:#e9edf5;--ink:#0b0f17;--mute:#5a6578;--line:#dbe1ec;--acc:#ec5a2b;--acc2:#b7791f;--pr:#1f9d63;--onacc:#fff;--up:#dc2626;--dn:#16a34a;--fl:#64748b;--tip:#fff}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 14px/1.45 Inter,system-ui,sans-serif;min-height:100vh;background-image:radial-gradient(900px 480px at 90% -10%,rgba(255,107,61,.09),transparent),radial-gradient(700px 380px at -5% 5%,rgba(82,225,155,.06),transparent)}
+.wrap{max-width:1200px;margin:auto;padding:0 20px}
+.brand{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-top:28px;font:800 20px Fraunces,Georgia,serif}
+.brand b{color:var(--acc)}
+.brand small{font:500 12px Inter,sans-serif;color:var(--mute);border:1px solid var(--line);padding:5px 12px;border-radius:99px;background:var(--card)}
+.snav{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px}
+.snav a{display:inline-flex;align-items:center;min-height:40px;padding:0 20px;border-radius:10px;color:var(--mute);font:600 13px Inter,sans-serif;text-decoration:none}
+.snav a.on{background:var(--ink);color:var(--bg)}
+h1{font:800 clamp(32px,5vw,56px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.03em;margin:34px 0 12px}
+h1 em{font-style:italic;font-weight:500;background:linear-gradient(100deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mute);font-size:16px;line-height:1.55;max-width:640px}
+
+/* Filter Bar */
+.bar{margin-top:26px;border-block:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0}
+.tgroup{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;color:var(--mute);min-height:34px;padding:0 13px;border-radius:9px;font:600 12px Inter,sans-serif;cursor:pointer;display:inline-flex;gap:6px;align-items:center;transition:all .15s;white-space:nowrap}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.drange{color:var(--mute);font:500 12px Inter,sans-serif;white-space:nowrap;padding:0 4px}
+.opt{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font:600 12px Inter,sans-serif;color:var(--ink)}
+.opt span{color:var(--mute);font-weight:500}
+.opt select{background:transparent;border:0;color:var(--ink);font:600 12px Inter,sans-serif;cursor:pointer;outline:none}
+.opt select option{background:var(--card);color:var(--ink)}
+
+/* Custom Date Sub-bar */
+.custom-bar{display:none;margin:14px 0 0;padding:12px 16px;border:1px dashed var(--line);border-radius:14px;background:color-mix(in srgb,var(--card) 55%,transparent);align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.custom-bar.open{display:flex}
+.custom-bar .cb-lbl{color:var(--mute);font-size:12px}
+.custom-bar .cb-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pchip{border:1px solid var(--line);background:var(--card);color:var(--mute);padding:6px 12px;border-radius:99px;font:600 12px Inter,sans-serif;cursor:pointer;transition:all .15s}
+.pchip:hover{border-color:var(--acc);color:var(--ink)}
+.pchip.on{border-color:var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+
+/* KPI Row */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0 18px}
+@media (max-width:720px){.kpis{grid-template-columns:1fr}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.kpi .kl{font:700 10px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.kpi .kv{font:800 32px/1.1 Fraunces,Georgia,serif;color:var(--ink);margin-bottom:6px}
+.kpi .kv.neg{color:var(--up)}.kpi .kv.pos{color:var(--dn)}
+.kpi .ks{font:500 12px Inter,sans-serif;color:var(--mute)}
+.kpi .ks b{color:var(--dn);font-weight:600}.kpi .ks b.neg{color:var(--up)}
+
+/* Main 2-col layout */
+.main-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:18px;align-items:stretch}
+@media (max-width:940px){.main-grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.pt{font:700 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.ps{font:400 12px Inter,sans-serif;color:var(--mute);margin-top:3px}
+
+/* Charts */
+.chart-box{position:relative;width:100%;height:230px;margin-top:4px}
+.chart-box svg{width:100%;height:100%;display:block;overflow:visible}
+.ctip{position:absolute;top:12px;padding:8px 11px;border-radius:10px;background:var(--tip);border:1px solid var(--line);font-size:11px;line-height:1.45;color:var(--mute);pointer-events:none;display:none;white-space:nowrap;z-index:5;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.ctip b{color:var(--ink);font-size:12px;display:block}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.epill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:500 12px Inter,sans-serif;cursor:pointer;transition:all .15s}
+.epill i{width:7px;height:7px;border-radius:50%;background:var(--ec)}
+.epill:hover{border-color:var(--ec)}
+.epill.sel{border-color:var(--ec);background:color-mix(in srgb,var(--ec) 16%,transparent);font-weight:600}
+.epill.off{opacity:.4}
+.epill-add{border:1px dashed var(--line);background:transparent;color:var(--mute);padding:5px 12px;border-radius:99px;font:500 12px Inter,sans-serif;cursor:pointer}
+.epill-add:hover{border-color:var(--acc);color:var(--ink)}
+
+/* Sentiment Breakdown (Stacked Bars) */
+.sent-sub{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.sent-sub .ph{margin-bottom:10px}
+.sleg{display:flex;gap:12px;align-items:center;font:600 11px Inter,sans-serif;color:var(--mute)}
+.sleg span{display:inline-flex;align-items:center;gap:5px}
+.sleg i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.bars-wrap{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;align-items:end;height:110px;padding:8px 12px 0}
+.bcol{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;cursor:pointer}
+.bstack{width:100%;max-width:34px;height:76px;border-radius:4px;overflow:hidden;display:flex;flex-direction:column;background:var(--card2);transition:transform .15s}
+.bcol:hover .bstack{transform:translateY(-2px)}
+.bseg-neg{background:var(--up)}
+.bseg-neu{background:var(--fl);opacity:.65}
+.bseg-pos{background:var(--dn)}
+.blbl{font:500 10px Inter,sans-serif;color:var(--mute)}
+
+/* Ranking List */
+.rlist{display:flex;flex-direction:column;gap:2px;margin-top:4px;flex:1}
+.rrow{display:grid;grid-template-columns:20px 1fr auto auto auto;align-items:center;gap:10px;padding:9px 8px;border-radius:10px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);cursor:pointer;transition:background .15s}
+.rrow:last-child{border-bottom:0}
+.rrow:hover,.rrow.on{background:var(--hov)}
+.rrow.on .rn{color:var(--acc)}
+.rnum{color:var(--mute);font:600 12px Inter,sans-serif}
+.rn{font:500 13px Inter,sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rspark{width:54px;height:18px}
+.rcnt{font:700 13px Inter,sans-serif;color:var(--ink);min-width:32px;text-align:right}
+.rchg{font:600 11px Inter,sans-serif;min-width:50px;text-align:right;white-space:nowrap}
+.rchg.up{color:var(--dn)}.rchg.dn{color:var(--up)}.rchg.fl{color:var(--mute)}
+
+/* Sentiment ranking row */
+.rrow-s{display:grid;grid-template-columns:20px 92px 1fr 42px;align-items:center;gap:10px;padding:10px 8px;border-radius:10px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);cursor:pointer;transition:background .15s}
+.rrow-s:last-child{border-bottom:0}
+.rrow-s:hover,.rrow-s.on{background:var(--hov)}
+.rrow-s.on .rn{color:var(--acc)}
+.sbar-track{position:relative;height:8px;border-radius:99px;background:color-mix(in srgb,var(--mute) 20%,transparent);overflow:hidden}
+.sbar-mid{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+.sbar-fill{position:absolute;top:0;bottom:0;border-radius:99px}
+.sbar-fill.neg{background:var(--up);right:50%}
+.sbar-fill.pos{background:var(--dn);left:50%}
+.sval{font:700 12px Inter,sans-serif;text-align:right}
+.sval.neg{color:var(--up)}.sval.pos{color:var(--dn)}
+
+.btn-all{margin-top:14px;width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 12px Inter,sans-serif;cursor:pointer;transition:all .15s}
+.btn-all:hover{border-color:var(--acc);background:var(--hov)}
+
+/* Headlines Section */
+.headlines{margin-top:18px}
+.hlist{display:flex;flex-direction:column}
+.hrow{display:grid;grid-template-columns:64px 86px 1fr auto;align-items:center;gap:12px;padding:12px 6px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.hrow:last-child{border-bottom:0}
+.month-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.month-card{border:1px solid var(--line);border-radius:14px;background:var(--card2);padding:14px}
+.month-card h3{font:700 15px Fraunces,Georgia,serif;text-transform:capitalize}
+.month-card small{display:block;color:var(--mute);font-size:11px;margin:3px 0 10px}
+.month-card ol{list-style:none;padding:0;display:flex;flex-direction:column;gap:5px}
+.month-card li{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:11px;padding:5px 6px;border-radius:7px}
+.month-card li[data-entity]{cursor:pointer}.month-card li[data-entity]:hover{background:var(--hov);color:var(--ink)}
+.month-card li b{color:var(--ink);font-weight:700}.month-card li.empty{font-style:italic}
+.sentiment-view{display:none;margin-top:20px}
+.sentiment-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.sentiment-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:16px;margin-bottom:16px}
+@media(max-width:900px){.sentiment-grid{grid-template-columns:1fr}}
+@media(max-width:720px){.sentiment-kpis{grid-template-columns:1fr}}
+.sentiment-panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+.sentiment-panel .ph{margin-bottom:14px}
+.sentiment-kpis .kpi{padding:15px 18px}
+.sentiment-kpis .kv{font-size:27px}
+.ci-controls{display:flex;align-items:center;gap:9px;margin-left:auto}
+.ci-controls button{width:30px;height:30px;border:1px solid var(--line);border-radius:8px;background:var(--card2);color:var(--ink);font-size:17px;cursor:pointer}
+.ci-controls button:hover{border-color:var(--acc)}
+.ci-controls strong{font:700 16px ui-monospace,monospace;color:#38bdf8;min-width:42px;text-align:center}
+.ci-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.ci-metric,.sent-stat{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px}
+.ci-metric span,.sent-stat span{display:block;color:var(--mute);font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
+.ci-metric strong{font:700 21px Fraunces,Georgia,serif}
+.sent-stat strong{font:700 19px Fraunces,Georgia,serif}
+.sent-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media(max-width:800px){.sent-stats{grid-template-columns:repeat(2,1fr)}}
+.sent-svg{display:block;width:100%;height:270px}
+.sent-class-list{display:flex;flex-direction:column;gap:10px}
+.sent-class-row{display:grid;grid-template-columns:58px 1fr 42px;gap:10px;align-items:center;font-size:12px}
+.sent-class-row b{font-variant-numeric:tabular-nums}
+.sent-class-track{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.sent-class-track i{display:block;height:100%;border-radius:99px}
+.sent-table-wrap{overflow:auto}
+.sent-table{width:100%;border-collapse:collapse;min-width:720px}
+.sent-table th{text-align:left;color:var(--mute);font-size:10px;text-transform:uppercase;letter-spacing:.08em;padding:10px;border-bottom:1px solid var(--line)}
+.sent-table td{padding:10px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);font-size:12px}
+.sent-table tr:last-child td{border-bottom:0}
+.sent-table a{color:var(--ink);text-decoration:none}.sent-table a:hover{color:var(--acc)}
+.sent-badge{display:inline-block;border-radius:5px;padding:3px 6px;font-size:10px;font-weight:700}
+.sent-badge.NEG{color:#fb7185;background:color-mix(in srgb,#fb7185 13%,transparent)}
+.sent-badge.NEU{color:#94a3b8;background:color-mix(in srgb,#94a3b8 13%,transparent)}
+.sent-badge.POS{color:#4ade80;background:color-mix(in srgb,#4ade80 13%,transparent)}
+.sent-score{font:700 13px ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.sent-controls{display:flex;gap:8px;align-items:center}
+.sent-controls select{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px;font:500 11px Inter,sans-serif}
+.sent-empty{padding:28px;text-align:center;color:var(--mute)}
+@media (max-width:640px){.hrow{grid-template-columns:auto auto 1fr;gap:8px}.hrow .hsent{grid-column:3;justify-self:end}}
+.hdate{font:500 12px Inter,sans-serif;color:var(--mute);white-space:nowrap}
+.hsec{display:inline-flex;justify-content:center;padding:3px 9px;border-radius:6px;background:var(--card2);border:1px solid var(--line);color:var(--mute);font:600 11px Inter,sans-serif;white-space:nowrap}
+.htitle{font:500 14px/1.35 Inter,sans-serif;color:var(--ink)}
+.htitle a{color:inherit;text-decoration:none}.htitle a:hover{color:var(--acc)}
+.hsent{font:700 11px Inter,sans-serif;white-space:nowrap}
+.hsent.neg{color:var(--up)}.hsent.pos{color:var(--dn)}.hsent.neu{color:var(--mute)}
+
+/* Modal for all entities */
+.modal-bg{position:fixed;inset:0;background:rgba(5,8,14,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal-bg.open{display:flex}
+.modal{background:var(--card);border:1px solid var(--line);border-radius:20px;max-width:560px;width:100%;max-height:80vh;display:flex;flex-direction:column;overflow:hidden}
+.modal-hd{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.modal-hd h3{font:700 15px Inter,sans-serif}
+.modal-x{background:transparent;border:1px solid var(--line);color:var(--mute);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:16px}
+.modal-x:hover{color:var(--ink);border-color:var(--acc)}
+.modal-body{padding:12px 20px 20px;overflow-y:auto}
+
+.wire-note{text-align:center;color:var(--mute);font-size:11px;margin:16px 0 4px}
+footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 44px;color:var(--mute);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <span>Páginas <b>&amp;</b> Precios</span>
+    <nav class="snav" aria-label="Secciones">
+      <a href="/">Ofertas</a>
+      <a href="/mercados">Mercados</a>
+      <a href="/noticias" class="on" aria-current="page">Noticias</a>
+    </nav>
+    <small id="upd" aria-live="polite">Cargando titulares…</small>
+  </div>
+  <h1 id="page-title">Noticias, <em>quién sale en ellas.</em></h1>
+  <p class="lead" id="page-lead">Las entidades que la API reconoce en los titulares de Emol y cómo cambian sus apariciones.</p>
+</div>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="tools">
+      <div class="tgroup">
+        <span class="drange">Vista:</span>
+        <div class="seg" id="view-seg" role="group" aria-label="Vista de noticias">
+          <button data-view="daily" class="on">Diaria</button>
+          <button data-view="monthly">Comparativa mensual</button>
+          <button data-view="sentiment">Sentimiento</button>
+        </div>
+        <label class="opt"><span>Fuente:</span><select id="f-src" aria-label="Fuente"><option value="82">Emol · 82</option><option value="107">Radio Bío-Bío · 107</option></select></label>
+      </div>
+      <div class="tgroup" id="range-controls">
+        <div class="seg" id="rng-seg" role="group" aria-label="Rango de fechas">
+          <button data-r="hoy">Hoy</button>
+          <button data-r="7d" class="on">7 días</button>
+          <button data-r="30d">30 días</button>
+          <button data-r="custom">Personalizado ▾</button>
+        </div>
+        <span class="drange" id="drange">25 nov – 1 dic 2026</span>
+      </div>
+      <div class="tgroup" id="daily-controls">
+        <div class="seg" id="gran-seg" role="group" aria-label="Granularidad">
+          <button data-g="dia" class="on">Por día</button>
+          <button data-g="semana">Por semana</button>
+        </div>
+        <label class="opt"><span>Sección:</span>
+          <select id="f-sec" aria-label="Sección">
+            <option value="all">todas</option>
+            <option value="nacional">nacional</option>
+            <option value="economia">economía</option>
+            <option value="deportes">deportes</option>
+            <option value="politica">política</option>
+            <option value="internacional">internacional</option>
+            <option value="general">general</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="custom-bar" id="custom-bar">
+    <span class="cb-lbl">Período personalizado:</span>
+    <div class="cb-controls"><label>Desde <input type="date" id="date-from"></label><label>Hasta <input type="date" id="date-to"></label><button class="pchip on" id="apply-custom">Aplicar período</button></div>
+  </div>
+
+  <section class="kpis" id="kpis" aria-label="Indicadores principales">
+    <div class="kpi">
+      <div class="kl" id="k-tit-label">Titulares en el período</div>
+      <div class="kv" id="k-tit">—</div>
+      <div class="ks" id="k-tit-s">Fuente: Emol</div>
+    </div>
+    <div class="kpi">
+      <div class="kl" id="k-ent-label">Entidades del ranking</div>
+      <div class="kv" id="k-ent">—</div>
+      <div class="ks" id="k-ent-s">Devueltas por la API de noticias</div>
+    </div>
+    <div class="kpi">
+      <div class="kl" id="k-updated-label">Última actualización</div>
+      <div class="kv" id="k-updated" style="font-size:clamp(22px,2.5vw,36px)">—</div>
+      <div class="ks" id="k-window">Últimos 7 días</div>
+    </div>
+  </section>
+
+  <section class="sentiment-view" id="sentiment-view" aria-label="Análisis de sentimiento">
+    <div class="sentiment-kpis">
+      <div class="kpi"><div class="kl">Score promedio</div><div class="kv" id="sent-mean">—</div><div class="ks" id="sent-mean-note">Promedio del período</div></div>
+      <div class="kpi"><div class="kl">Sentimiento predominante</div><div class="kv" id="sent-majority">—</div><div class="ks" id="sent-majority-note">Según la clasificación de la API</div></div>
+      <div class="kpi"><div class="kl">Artículos con score</div><div class="kv" id="sent-count">—</div><div class="ks" id="sent-count-note">—</div></div>
+    </div>
+
+    <section class="sentiment-panel">
+      <div class="ph"><div><div class="pt">Intervalo μ ± kσ · score de sentimiento</div><div class="ps">Porcentaje de scores observados dentro del intervalo; k controla su amplitud</div></div>
+        <div class="ci-controls"><span class="ps">k</span><button id="ci-minus" aria-label="Reducir k">−</button><strong id="ci-k">1.50</strong><button id="ci-plus" aria-label="Aumentar k">+</button></div>
+      </div>
+      <div class="ci-metrics">
+        <div class="ci-metric"><span>Límite inferior</span><strong id="ci-lower">—</strong></div>
+        <div class="ci-metric"><span>Límite superior</span><strong id="ci-upper">—</strong></div>
+        <div class="ci-metric"><span>Scores en el intervalo</span><strong id="ci-in-range">—</strong></div>
+      </div>
+      <div class="ci-metrics">
+        <div class="ci-metric"><span>Cobertura de la muestra</span><strong id="ci-coverage">—</strong></div>
+        <div class="ci-metric"><span>Cobertura normal teórica</span><strong id="ci-normal">—</strong></div>
+        <div class="ci-metric"><span>Ancho del intervalo</span><strong id="ci-width">—</strong></div>
+      </div>
+    </section>
+
+    <section class="sentiment-panel">
+      <div class="ph"><div><div class="pt">Medidas estadísticas clave</div><div class="ps">Calculadas solo con artículos que incluyen score_sentimiento</div></div></div>
+      <div class="sent-stats">
+        <div class="sent-stat"><span>Media</span><strong id="stat-mean">—</strong></div>
+        <div class="sent-stat"><span>Mediana</span><strong id="stat-median">—</strong></div>
+        <div class="sent-stat"><span>Desviación estándar σ</span><strong id="stat-sigma">—</strong></div>
+        <div class="sent-stat"><span>Mínimo / máximo</span><strong id="stat-minmax">—</strong></div>
+        <div class="sent-stat"><span>Total válido</span><strong id="stat-total">—</strong></div>
+      </div>
+    </section>
+
+    <div class="sentiment-grid">
+      <section class="sentiment-panel"><div class="ph"><div><div class="pt">Distribución de scores</div><div class="ps">Histograma observado y curva normal de referencia</div></div></div><svg id="sentiment-hist" class="sent-svg" viewBox="0 0 760 270" preserveAspectRatio="none"></svg></section>
+      <section class="sentiment-panel"><div class="ph"><div><div class="pt">Clasificación del sentimiento</div><div class="ps">Categoría predicha por la API</div></div></div><div class="sent-class-list" id="sentiment-classes"></div></section>
+    </div>
+
+    <div class="sentiment-grid">
+      <section class="sentiment-panel"><div class="ph"><div><div class="pt">Evolución del score</div><div class="ps">Promedio diario en el período seleccionado</div></div></div><svg id="sentiment-timeline" class="sent-svg" viewBox="0 0 760 270" preserveAspectRatio="none"></svg></section>
+      <section class="sentiment-panel"><div class="ph"><div><div class="pt">Sentimiento por sección</div><div class="ps">Media, distribución predicha y volumen de artículos</div></div></div><div class="sent-table-wrap"><table class="sent-table"><thead><tr><th>Sección</th><th>Artículos</th><th>Media score</th><th>NEG</th><th>NEU</th><th>POS</th></tr></thead><tbody id="sentiment-sections"></tbody></table></div></section>
+    </div>
+
+    <section class="sentiment-panel"><div class="ph"><div><div class="pt">Titulares y score</div><div class="ps">Los scores y etiquetas se conservan tal como los entrega la API</div></div><div class="sent-controls"><select id="sent-sort" aria-label="Ordenar titulares"><option value="negative">Más negativos</option><option value="positive">Más positivos</option><option value="neutral">Más cercanos a cero</option></select><select id="sent-limit" aria-label="Cantidad de titulares"><option value="12">12</option><option value="24">24</option><option value="50">50</option></select></div></div><div class="sent-table-wrap"><table class="sent-table"><thead><tr><th>Fecha</th><th>Clase</th><th>Score</th><th>Sección</th><th>Titular</th></tr></thead><tbody id="sentiment-articles"></tbody></table></div></section>
+  </section>
+
+  <section class="main-grid" id="main-grid">
+    <!-- Tendencia basada en apariciones devueltas por la API de ranking -->
+    <div class="panel">
+      <div class="ph">
+        <div>
+          <div class="pt" id="chart-title">Tendencia de entidades</div>
+          <div class="ps" id="chart-sub">Menciones por día · elige hasta 5</div>
+        </div>
+        <span class="opt"><span id="source-label">Emol</span> · API de ranking</span>
+      </div>
+
+      <div class="chart-box" id="chart-box">
+        <svg id="main-svg" viewBox="0 0 640 220" preserveAspectRatio="none"></svg>
+        <div class="ctip" id="ctip"></div>
+      </div>
+
+      <div class="pills" id="entity-pills"></div>
+
+    </div>
+
+    <!-- Right panel: Ranking -->
+    <div class="panel">
+      <div class="ph">
+        <div>
+          <div class="pt" id="rank-title">Ranking de entidades</div>
+          <div class="ps" id="rank-sub">Cambio vs período anterior</div>
+        </div>
+        <div class="seg" id="rank-seg">
+          <button data-rk="a" class="on">Más mencionadas</button>
+          <button data-rk="b">Mayor crecimiento</button>
+        </div>
+      </div>
+      <div class="rlist" id="rlist"></div>
+      <button class="btn-all" id="btn-all">Ver todas las entidades →</button>
+    </div>
+  </section>
+
+  <!-- Bottom panel: Headlines -->
+  <section class="panel headlines" id="headlines">
+    <div class="ph">
+      <div>
+        <div class="pt" id="hl-title">Titulares recientes</div>
+        <div class="ps" id="hl-sub">Al elegir una entidad del ranking o del gráfico, aquí aparecen sus titulares</div>
+      </div>
+
+    </div>
+    <div class="hlist" id="hlist"></div>
+  </section>
+
+  <p class="wire-note" id="data-note">Entidades y apariciones entregadas por la API existente de ranking de noticias.</p>
+</div>
+
+<div class="modal-bg" id="modal-bg" role="dialog" aria-modal="true" aria-labelledby="modal-ttl">
+  <div class="modal">
+    <div class="modal-hd">
+      <h3 id="modal-ttl">Todas las entidades</h3>
+      <button class="modal-x" id="modal-x" aria-label="Cerrar">×</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<footer class="wrap">© Páginas &amp; Precios · Monitor de noticias y entidades en medios de Chile.</footer>
+
+<script src="/noticias/app.js"></script>
+</body>
+</html>

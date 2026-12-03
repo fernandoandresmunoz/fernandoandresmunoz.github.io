@@ -800,7 +800,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 48px;colo
 <body>
 <div class="wrap">
 <header class="hero">
-  <div class="brand"><span>Páginas <b>&amp;</b> Precios <em>| Monitor de Ofertas</em></span><nav class="snav" aria-label="Secciones"><a href="/" class="on" aria-current="page">Ofertas</a><a href="/mercados">Mercados</a></nav><small id="upd">cargando…</small></div>
+  <div class="brand"><span>Páginas <b>&amp;</b> Precios <em>| Monitor de Ofertas</em></span><nav class="snav" aria-label="Secciones"><a href="/" class="on" aria-current="page">Ofertas</a><a href="/mercados">Mercados</a><a href="/noticias">Noticias</a></nav><small id="upd">cargando…</small></div>
   <h1 id="hero-title">__HERO_TITLE__</h1>
   <p class="lead" id="hero-desc">__HERO_SUBTITLE__</p>
   <div class="stats">
@@ -1638,6 +1638,8 @@ def generar_sitemap(active_tabs_data, slugs_productos, fecha):
     filas.append(f"  <url>\n    <loc>{SITE_URL}/global</loc>\n    <lastmod>{fecha}</lastmod>\n"
                  f"    <changefreq>daily</changefreq>\n    <priority>0.9</priority>\n  </url>")
     filas.append(f"  <url>\n    <loc>{SITE_URL}/mercados</loc>\n    <lastmod>{fecha}</lastmod>\n"
+                 f"    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n  </url>")
+    filas.append(f"  <url>\n    <loc>{SITE_URL}/noticias</loc>\n    <lastmod>{fecha}</lastmod>\n"
                  f"    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n  </url>")
 
     for slug in slugs_productos:

@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>Noticias | Páginas &amp; Precios · Quién sale en ellas</title>
+<meta name="description" content="Las entidades más mencionadas en titulares de prensa chilena y cómo cambian en el tiempo.">
+<link rel="canonical" href="https://fernandoandresmunoz.github.io/noticias">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag.js?id=G-CJRB34M9L8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CJRB34M9L8');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,800;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0f17;--card:#121a28;--card2:#172235;--hov:#1a253a;--ink:#e9eef7;--mute:#8d99ae;--line:#223048;--acc:#ff6b3d;--acc2:#ffc857;--pr:#52e19b;--onacc:#fff;--up:#f87171;--dn:#4ade80;--fl:#94a3b8;--tip:#0b0f17}
+@media (prefers-color-scheme:light){:root{--bg:#f3f5f9;--card:#fff;--card2:#f8fafc;--hov:#e9edf5;--ink:#0b0f17;--mute:#5a6578;--line:#dbe1ec;--acc:#ec5a2b;--acc2:#b7791f;--pr:#1f9d63;--onacc:#fff;--up:#dc2626;--dn:#16a34a;--fl:#64748b;--tip:#fff}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 14px/1.45 Inter,system-ui,sans-serif;min-height:100vh;background-image:radial-gradient(900px 480px at 90% -10%,rgba(255,107,61,.09),transparent),radial-gradient(700px 380px at -5% 5%,rgba(82,225,155,.06),transparent)}
+.wrap{max-width:1200px;margin:auto;padding:0 20px}
+.brand{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-top:28px;font:800 20px Fraunces,Georgia,serif}
+.brand b{color:var(--acc)}
+.brand small{font:500 12px Inter,sans-serif;color:var(--mute);border:1px solid var(--line);padding:5px 12px;border-radius:99px;background:var(--card)}
+.snav{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px}
+.snav a{display:inline-flex;align-items:center;min-height:40px;padding:0 20px;border-radius:10px;color:var(--mute);font:600 13px Inter,sans-serif;text-decoration:none}
+.snav a.on{background:var(--ink);color:var(--bg)}
+h1{font:800 clamp(32px,5vw,56px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.03em;margin:34px 0 12px}
+h1 em{font-style:italic;font-weight:500;background:linear-gradient(100deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mute);font-size:16px;line-height:1.55;max-width:640px}
+
+/* Filter Bar */
+.bar{margin-top:26px;border-block:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0}
+.tgroup{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;color:var(--mute);min-height:34px;padding:0 13px;border-radius:9px;font:600 12px Inter,sans-serif;cursor:pointer;display:inline-flex;gap:6px;align-items:center;transition:all .15s;white-space:nowrap}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.drange{color:var(--mute);font:500 12px Inter,sans-serif;white-space:nowrap;padding:0 4px}
+.opt{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font:600 12px Inter,sans-serif;color:var(--ink)}
+.opt span{color:var(--mute);font-weight:500}
+.opt select{background:transparent;border:0;color:var(--ink);font:600 12px Inter,sans-serif;cursor:pointer;outline:none}
+.opt select option{background:var(--card);color:var(--ink)}
+
+/* Custom Date Sub-bar */
+.custom-bar{display:none;margin:14px 0 0;padding:12px 16px;border:1px dashed var(--line);border-radius:14px;background:color-mix(in srgb,var(--card) 55%,transparent);align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.custom-bar.open{display:flex}
+.custom-bar .cb-lbl{color:var(--mute);font-size:12px}
+.custom-bar .cb-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pchip{border:1px solid var(--line);background:var(--card);color:var(--mute);padding:6px 12px;border-radius:99px;font:600 12px Inter,sans-serif;cursor:pointer;transition:all .15s}
+.pchip:hover{border-color:var(--acc);color:var(--ink)}
+.pchip.on{border-color:var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+
+/* KPI Row */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0 18px}
+@media (max-width:720px){.kpis{grid-template-columns:1fr}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.kpi .kl{font:700 10px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.kpi .kv{font:800 32px/1.1 Fraunces,Georgia,serif;color:var(--ink);margin-bottom:6px}
+.kpi .kv.neg{color:var(--up)}.kpi .kv.pos{color:var(--dn)}
+.kpi .ks{font:500 12px Inter,sans-serif;color:var(--mute)}
+.kpi .ks b{color:var(--dn);font-weight:600}.kpi .ks b.neg{color:var(--up)}
+
+/* Main 2-col layout */
+.main-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:18px;align-items:stretch}
+@media (max-width:940px){.main-grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.pt{font:700 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.ps{font:400 12px Inter,sans-serif;color:var(--mute);margin-top:3px}
+
+/* Charts */
+.chart-box{position:relative;width:100%;height:230px;margin-top:4px}
+.chart-box svg{width:100%;height:100%;display:block;overflow:visible}
+.ctip{position:absolute;top:12px;padding:8px 11px;border-radius:10px;background:var(--tip);border:1px solid var(--line);font-size:11px;line-height:1.45;color:var(--mute);pointer-events:none;display:none;white-space:nowrap;z-index:5;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.ctip b{color:var(--ink);font-size:12px;display:block}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.epill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:500 12px Inter,sans-serif;cursor:pointer;transition:all .15s}
+.epill i{width:7px;height:7px;border-radius:50%;background:var(--ec)}
+.epill:hover{border-color:var(--ec)}
+.epill.sel{border-color:var(--ec);background:color-mix(in srgb,var(--ec) 16%,transparent);font-weight:600}
+.epill.off{opacity:.4}
+.epill-add{border:1px dashed var(--line);background:transparent;color:var(--mute);padding:5px 12px;border-radius:99px;font:500 12px Inter,sans-serif;cursor:pointer}
+.epill-add:hover{border-color:var(--acc);color:var(--ink)}
+
+/* Sentiment Breakdown (Stacked Bars) */
+.sent-sub{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.sent-sub .ph{margin-bottom:10px}
+.sleg{display:flex;gap:12px;align-items:center;font:600 11px Inter,sans-serif;color:var(--mute)}
+.sleg span{display:inline-flex;align-items:center;gap:5px}
+.sleg i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.bars-wrap{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;align-items:end;height:110px;padding:8px 12px 0}
+.bcol{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;cursor:pointer}
+.bstack{width:100%;max-width:34px;height:76px;border-radius:4px;overflow:hidden;display:flex;flex-direction:column;background:var(--card2);transition:transform .15s}
+.bcol:hover .bstack{transform:translateY(-2px)}
+.bseg-neg{background:var(--up)}
+.bseg-neu{background:var(--fl);opacity:.65}
+.bseg-pos{background:var(--dn)}
+.blbl{font:500 10px Inter,sans-serif;color:var(--mute)}
+
+/* Ranking List */
+.rlist{display:flex;flex-direction:column;gap:2px;margin-top:4px;flex:1}
+.rrow{display:grid;grid-template-columns:20px 1fr auto auto auto;align-items:center;gap:10px;padding:9px 8px;border-radius:10px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);cursor:pointer;transition:background .15s}
+.rrow:last-child{border-bottom:0}
+.rrow:hover,.rrow.on{background:var(--hov)}
+.rrow.on .rn{color:var(--acc)}
+.rnum{color:var(--mute);font:600 12px Inter,sans-serif}
+.rn{font:500 13px Inter,sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rspark{width:54px;height:18px}
+.rcnt{font:700 13px Inter,sans-serif;color:var(--ink);min-width:32px;text-align:right}
+.rchg{font:600 11px Inter,sans-serif;min-width:50px;text-align:right;white-space:nowrap}
+.rchg.up{color:var(--dn)}.rchg.dn{color:var(--up)}.rchg.fl{color:var(--mute)}
+
+/* Sentiment ranking row */
+.rrow-s{display:grid;grid-template-columns:20px 92px 1fr 42px;align-items:center;gap:10px;padding:10px 8px;border-radius:10px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);cursor:pointer;transition:background .15s}
+.rrow-s:last-child{border-bottom:0}
+.rrow-s:hover,.rrow-s.on{background:var(--hov)}
+.rrow-s.on .rn{color:var(--acc)}
+.sbar-track{position:relative;height:8px;border-radius:99px;background:color-mix(in srgb,var(--mute) 20%,transparent);overflow:hidden}
+.sbar-mid{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+.sbar-fill{position:absolute;top:0;bottom:0;border-radius:99px}
+.sbar-fill.neg{background:var(--up);right:50%}
+.sbar-fill.pos{background:var(--dn);left:50%}
+.sval{font:700 12px Inter,sans-serif;text-align:right}
+.sval.neg{color:var(--up)}.sval.pos{color:var(--dn)}
+
+.btn-all{margin-top:14px;width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 12px Inter,sans-serif;cursor:pointer;transition:all .15s}
+.btn-all:hover{border-color:var(--acc);background:var(--hov)}
+
+/* Headlines Section */
+.headlines{margin-top:18px}
+.hlist{display:flex;flex-direction:column}
+.hrow{display:grid;grid-template-columns:64px 86px 1fr auto;align-items:center;gap:12px;padding:12px 6px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.hrow:last-child{border-bottom:0}
+@media (max-width:640px){.hrow{grid-template-columns:auto auto 1fr;gap:8px}.hrow .hsent{grid-column:3;justify-self:end}}
+.hdate{font:500 12px Inter,sans-serif;color:var(--mute);white-space:nowrap}
+.hsec{display:inline-flex;justify-content:center;padding:3px 9px;border-radius:6px;background:var(--card2);border:1px solid var(--line);color:var(--mute);font:600 11px Inter,sans-serif;white-space:nowrap}
+.htitle{font:500 14px/1.35 Inter,sans-serif;color:var(--ink)}
+.htitle a{color:inherit;text-decoration:none}.htitle a:hover{color:var(--acc)}
+.hsent{font:700 11px Inter,sans-serif;white-space:nowrap}
+.hsent.neg{color:var(--up)}.hsent.pos{color:var(--dn)}.hsent.neu{color:var(--mute)}
+
+/* Modal for all entities */
+.modal-bg{position:fixed;inset:0;background:rgba(5,8,14,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal-bg.open{display:flex}
+.modal{background:var(--card);border:1px solid var(--line);border-radius:20px;max-width:560px;width:100%;max-height:80vh;display:flex;flex-direction:column;overflow:hidden}
+.modal-hd{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.modal-hd h3{font:700 15px Inter,sans-serif}
+.modal-x{background:transparent;border:1px solid var(--line);color:var(--mute);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:16px}
+.modal-x:hover{color:var(--ink);border-color:var(--acc)}
+.modal-body{padding:12px 20px 20px;overflow-y:auto}
+
+.wire-note{text-align:center;color:var(--mute);font-size:11px;margin:16px 0 4px}
+footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 44px;color:var(--mute);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <span>Páginas <b>&amp;</b> Precios</span>
+    <nav class="snav" aria-label="Secciones">
+      <a href="/">Ofertas</a>
+      <a href="/mercados">Mercados</a>
+      <a href="/noticias" class="on" aria-current="page">Noticias</a>
+    </nav>
+    <small id="upd">Actualizado 02-12-2026, 7:02 p. m.</small>
+  </div>
+  <h1>Noticias, <em>quién sale en ellas.</em></h1>
+  <p class="lead">Las entidades más mencionadas en titulares y cómo cambian en el tiempo.</p>
+</div>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="tools">
+      <div class="tgroup">
+        <div class="seg" id="rng-seg" role="group" aria-label="Rango de fechas">
+          <button data-r="hoy">Hoy</button>
+          <button data-r="7d" class="on">7 días</button>
+          <button data-r="30d">30 días</button>
+          <button data-r="custom">Personalizado ▾</button>
+        </div>
+        <span class="drange" id="drange">25 nov – 1 dic 2026</span>
+      </div>
+      <div class="tgroup">
+        <div class="seg" id="gran-seg" role="group" aria-label="Granularidad">
+          <button data-g="dia" class="on">Por día</button>
+          <button data-g="semana">Por semana</button>
+        </div>
+        <label class="opt"><span>Fuentes:</span>
+          <select id="f-src" aria-label="Fuentes">
+            <option value="all">todas</option>
+            <option value="emol">Emol</option>
+            <option value="latercera">La Tercera</option>
+            <option value="biobio">BioBioChile</option>
+            <option value="df">Diario Financiero</option>
+          </select>
+        </label>
+        <label class="opt"><span>Sección:</span>
+          <select id="f-sec" aria-label="Sección">
+            <option value="all">todas</option>
+            <option value="nacional">nacional</option>
+            <option value="economia">economia</option>
+            <option value="deportes">deportes</option>
+            <option value="politica">politica</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="custom-bar" id="custom-bar">
+    <span class="cb-lbl">Selector de período personalizado:</span>
+    <div class="cb-controls">
+      <div class="seg" id="cgran-seg">
+        <button data-cg="dia">Día</button>
+        <button data-cg="semana" class="on">Semana</button>
+        <button data-cg="mes">Mes</button>
+      </div>
+      <button class="pchip" data-p="17-23 nov">‹ 17–23 nov</button>
+      <button class="pchip on" data-p="24-30 nov">24–30 nov</button>
+      <button class="pchip" data-p="1-7 dic">1–7 dic ›</button>
+    </div>
+  </div>
+
+  <section class="kpis" aria-label="Indicadores principales">
+    <div class="kpi">
+      <div class="kl">Titulares analizados</div>
+      <div class="kv" id="k-tit">1.842</div>
+      <div class="ks" id="k-tit-s">vs período anterior <b>+14%</b></div>
+    </div>
+    <div class="kpi">
+      <div class="kl">Entidades distintas</div>
+      <div class="kv" id="k-ent">318</div>
+      <div class="ks" id="k-ent-s">27 nuevas esta semana</div>
+    </div>
+    <div class="kpi">
+      <div class="kl">Sentimiento promedio</div>
+      <div class="kv neg" id="k-sen">-18</div>
+      <div class="ks" id="k-sen-s">vs período anterior <b class="neg">-4</b></div>
+    </div>
+  </section>
+
+  <section class="main-grid">
+    <!-- Left panel: Trend chart (+ sentiment breakdown when in Sentimiento mode) -->
+    <div class="panel">
+      <div class="ph">
+        <div>
+          <div class="pt" id="chart-title">Tendencia de entidades</div>
+          <div class="ps" id="chart-sub">Menciones por día · elige hasta 5</div>
+        </div>
+        <div class="seg" id="mode-seg" role="group" aria-label="Modo de análisis">
+          <button data-m="menciones" class="on">Menciones</button>
+          <button data-m="sentimiento">Sentimiento</button>
+        </div>
+      </div>
+
+      <div class="chart-box" id="chart-box">
+        <svg id="main-svg" viewBox="0 0 640 220" preserveAspectRatio="none"></svg>
+        <div class="ctip" id="ctip"></div>
+      </div>
+
+      <div class="pills" id="entity-pills"></div>
+
+      <div class="sent-sub" id="sent-sub" style="display:none">
+        <div class="ph">
+          <div>
+            <div class="pt" id="rep-title">Reparto del sentimiento · Chile</div>
+            <div class="ps">Titulares negativos, neutros y positivos por día</div>
+          </div>
+          <div class="sleg">
+            <span><i style="background:var(--up)"></i>NEG</span>
+            <span><i style="background:var(--fl)"></i>NEU</span>
+            <span><i style="background:var(--dn)"></i>POS</span>
+          </div>
+        </div>
+        <div class="bars-wrap" id="bars-wrap"></div>
+      </div>
+    </div>
+
+    <!-- Right panel: Ranking -->
+    <div class="panel">
+      <div class="ph">
+        <div>
+          <div class="pt" id="rank-title">Ranking de entidades</div>
+          <div class="ps" id="rank-sub">Cambio vs período anterior</div>
+        </div>
+        <div class="seg" id="rank-seg">
+          <button data-rk="a" class="on">Top</button>
+          <button data-rk="b">En alza</button>
+        </div>
+      </div>
+      <div class="rlist" id="rlist"></div>
+      <button class="btn-all" id="btn-all">Ver todas las entidades →</button>
+    </div>
+  </section>
+
+  <!-- Bottom panel: Headlines -->
+  <section class="panel headlines">
+    <div class="ph">
+      <div>
+        <div class="pt" id="hl-title">Titulares de Copa Chile</div>
+        <div class="ps" id="hl-sub">Al elegir una entidad del ranking o del gráfico, aquí aparecen sus titulares</div>
+      </div>
+      <div class="seg" id="hl-seg">
+        <button data-h="rec" class="on">Recientes</button>
+        <button data-h="neg">Más negativos</button>
+      </div>
+    </div>
+    <div class="hlist" id="hlist"></div>
+  </section>
+
+  <p class="wire-note">Mockup interactivo con datos de ejemplo · Próximo paso: conectar APIs de noticias</p>
+</div>
+
+<div class="modal-bg" id="modal-bg" role="dialog" aria-modal="true" aria-labelledby="modal-ttl">
+  <div class="modal">
+    <div class="modal-hd">
+      <h3 id="modal-ttl">Todas las entidades</h3>
+      <button class="modal-x" id="modal-x" aria-label="Cerrar">×</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<footer class="wrap">© Páginas &amp; Precios · Monitor de noticias y entidades en medios de Chile.</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+const DAYS = ["25 nov", "26", "27", "28", "29", "30", "1 dic"];
+const ENTITIES = [
+  {
+    id: "chile", name: "Chile", color: "#ff8a3d", dash: false,
+    mentions: [98, 106, 94, 114, 105, 118, 124], total: 759, delta: 14,
+    sentiment: [-36, -24, -18, -42, -26, -46, -54], avgSent: -35,
+    breakdown: [[48,38,14],[42,40,18],[38,42,20],[55,32,13],[44,38,18],[58,30,12],[62,28,10]],
+    headlines: [
+      { d: "1 dic", sec: "economia", t: "IMACEC de octubre sorprende bajo expectativas y presiona proyecciones de cierre anual en Chile", s: -54 },
+      { d: "30 nov", sec: "nacional", t: "Corte de suministro eléctrico afecta a más de 40 mil hogares en la zona centro de Chile", s: -46 },
+      { d: "28 nov", sec: "politica", t: "Debate presupuestario en Chile entra en etapa decisiva con tensiones por gasto fiscal", s: -42 },
+      { d: "27 nov", sec: "economia", t: "Exportaciones no cobre de Chile anotan alza de 6,2% interanual en noviembre", s: 28 }
+    ]
+  },
+  {
+    id: "kast", name: "Kast", color: "#4da3ff", dash: false,
+    mentions: [42, 46, 58, 72, 65, 86, 94], total: 463, delta: 24,
+    sentiment: [12, 18, 4, -18, -32, -38, -44], avgSent: -14,
+    breakdown: [[24,46,30],[22,44,34],[32,42,26],[46,36,18],[52,32,16],[56,30,14],[60,28,12]],
+    headlines: [
+      { d: "1 dic", sec: "politica", t: "Kast endurece tono frente a reforma previsional y advierte rechazo en bloque opositor", s: -44 },
+      { d: "29 nov", sec: "politica", t: "Encuesta semanal muestra caída en aprobación tras polémica por declaraciones de Kast", s: -32 },
+      { d: "26 nov", sec: "nacional", t: "Kast presenta agenda de seguridad fronteriza en gira por el norte del país", s: 18 }
+    ]
+  },
+  {
+    id: "eeuu", name: "EE.UU", color: "#52e19b", dash: true,
+    mentions: [54, 49, 60, 52, 58, 53, 64], total: 390, delta: 3,
+    sentiment: [-48, -42, -55, -52, -58, -62, -54], avgSent: -53,
+    breakdown: [[58,32,10],[54,34,12],[62,28,10],[60,30,10],[64,26,10],[68,24,8],[60,30,10]],
+    headlines: [
+      { d: "30 nov", sec: "economia", t: "Nuevos aranceles anunciados por EE.UU generan incertidumbre en mercados emergentes", s: -62 },
+      { d: "29 nov", sec: "economia", t: "Dólar abre al alza tras minutas restrictivas de la Reserva Federal de EE.UU", s: -58 },
+      { d: "27 nov", sec: "nacional", t: "Cancillería sigue de cerca cambios en política migratoria informados por EE.UU", s: -55 }
+    ]
+  },
+  {
+    id: "copachile", name: "Copa Chile", color: "#ff5d8f", dash: false,
+    mentions: [12, 16, 18, 28, 66, 98, 108], total: 346, delta: 82,
+    sentiment: [14, 24, 38, 32, 8, -22, -40], avgSent: 8,
+    breakdown: [[22,42,36],[18,40,42],[14,36,50],[20,34,46],[32,38,30],[48,32,20],[56,28,16]],
+    headlines: [
+      { d: "1 dic", sec: "deportes", t: "Incidentes en las tribunas empañan la antesala de la final de Copa Chile en el Nacional", s: -40 },
+      { d: "30 nov", sec: "deportes", t: "Programación de Copa Chile genera reclamos de clubes por estrecho calendario", s: -22 },
+      { d: "27 nov", sec: "deportes", t: "Histórica remontada clasifica a semifinalistas con récord de asistencia en Copa Chile", s: 38 }
+    ]
+  },
+  {
+    id: "congreso", name: "Congreso", color: "#ffc857", dash: true,
+    mentions: [38, 36, 33, 30, 27, 22, 19], total: 205, delta: -19,
+    sentiment: [-22, -26, -18, -30, -24, -19, -28], avgSent: -24,
+    breakdown: [[42,40,18],[46,38,16],[38,44,18],[50,36,14],[44,40,16],[40,42,18],[48,36,16]],
+    headlines: [
+      { d: "1 dic", sec: "politica", t: "Congreso posterga votación clave tras falta de quórum en comisión mixta", s: -28 },
+      { d: "28 nov", sec: "politica", t: "Cruce de acusaciones marca sesión extraordinaria en el Congreso", s: -30 },
+      { d: "26 nov", sec: "economia", t: "Congreso aprueba en general proyecto de alivio tributario para pymes", s: 15 }
+    ]
+  },
+  {
+    id: "mirosevic", name: "Mirosevic", color: "#94a3b8", dash: false,
+    mentions: [18, 22, 20, 24, 21, 19, 22], total: 146, delta: 0,
+    sentiment: [-12, -16, -20, -14, -18, -10, -16], avgSent: -15,
+    breakdown: [[36,44,20],[38,44,18],[42,42,16],[36,46,18],[40,42,18],[32,48,20],[38,44,18]],
+    headlines: [
+      { d: "1 dic", sec: "politica", t: "Mirosevic llama a acelerar acuerdos transversales en materia de probidad", s: -16 },
+      { d: "27 nov", sec: "nacional", t: "Declaraciones de Mirosevic abren debate al interior del oficialismo", s: -20 }
+    ]
+  },
+  {
+    id: "fiscalia", name: "Fiscalía", color: "#38bdf8", dash: false,
+    mentions: [16, 18, 25, 29, 26, 22, 24], total: 160, delta: 12,
+    sentiment: [8, 12, 18, 10, 14, 16, 22], avgSent: 14,
+    breakdown: [[22,44,34],[20,44,36],[18,40,42],[24,42,34],[20,44,36],[18,44,38],[16,42,42]],
+    headlines: [
+      { d: "1 dic", sec: "nacional", t: "Fiscalía logra condena clave en investigación por fraude al fisco", s: 22 },
+      { d: "27 nov", sec: "nacional", t: "Fiscalía amplía diligencias tras nuevos antecedentes aportados al caso", s: 18 }
+    ]
+  },
+  {
+    id: "banco_central", name: "Banco Central", color: "#b78cff", dash: false,
+    mentions: [14, 15, 22, 26, 24, 30, 28], total: 159, delta: 31,
+    sentiment: [6, 10, 14, 8, 12, 18, 16], avgSent: 12,
+    breakdown: [[24,44,32],[22,44,34],[20,42,38],[26,42,32],[22,44,34],[18,42,40],[20,42,38]],
+    headlines: [
+      { d: "30 nov", sec: "economia", t: "Banco Central anticipa moderación de la inflación hacia la meta del 3%", s: 18 },
+      { d: "28 nov", sec: "economia", t: "Informe de Estabilidad Financiera del Banco Central destaca resiliencia bancaria", s: 14 }
+    ]
+  }
+];
+
+const GENERAL_SENT = [-24, -20, -18, -28, -26, -30, -34];
+
+let state = {
+  mode: "menciones",        // menciones | sentimiento
+  rankTab: "a",             // a (Top / Más negativo) | b (En alza / Más positivo)
+  hlTab: "rec",             // rec | neg
+  selectedId: "copachile",
+  activeIds: ["chile", "kast", "eeuu", "copachile", "congreso"],
+  range: "7d",
+  gran: "dia",
+  src: "all",
+  sec: "all"
+};
+
+function renderPills() {
+  const wrap = $("entity-pills");
+  const visible = ENTITIES.filter(e => state.activeIds.includes(e.id));
+  wrap.innerHTML = visible.map(e => {
+    const sel = e.id === state.selectedId ? " sel" : "";
+    return `<button class="epill${sel}" style="--ec:${e.color}" data-id="${e.id}"><i></i>${esc(e.name)}</button>`;
+  }).join("") + `<button class="epill-add" id="pill-add">+ añadir</button>`;
+
+  wrap.querySelectorAll(".epill").forEach(b => {
+    b.onclick = () => {
+      state.selectedId = b.dataset.id;
+      renderAll();
+    };
+  });
+  $("pill-add").onclick = openModal;
+}
+
+function renderChart() {
+  const svg = $("main-svg");
+  const W = 640, H = 220, PL = 38, PR = 14, PT = 14, PB = 26;
+  const cw = W - PL - PR, ch = H - PT - PB;
+  const xAt = i => PL + (i / (DAYS.length - 1)) * cw;
+
+  const isSent = state.mode === "sentimiento";
+  $("chart-title").textContent = isSent ? "Sentimiento por entidad" : "Tendencia de entidades";
+  $("chart-sub").textContent = isSent
+    ? "Promedio diario de -100 a +100 · línea punteada gris = promedio general"
+    : "Menciones por día · elige hasta 5";
+  $("sent-sub").style.display = isSent ? "block" : "none";
+
+  const activeEnts = ENTITIES.filter(e => state.activeIds.includes(e.id));
+  let html = "";
+
+  if (!isSent) {
+    const maxVal = Math.max(120, ...activeEnts.flatMap(e => e.mentions));
+    const yAt = v => PT + ch - (v / maxVal) * ch;
+
+    // Grid lines
+    [0, 0.25, 0.5, 0.75, 1].forEach(f => {
+      const y = PT + ch * (1 - f);
+      html += `<line x1="${PL}" y1="${y.toFixed(1)}" x2="${W - PR}" y2="${y.toFixed(1)}" stroke="var(--line)" stroke-width="1" opacity="0.55"/>`;
+    });
+    html += `<text x="${PL - 8}" y="${PT + 6}" text-anchor="end" fill="var(--mute)" font-size="10">${maxVal}</text>`;
+    html += `<text x="${PL - 8}" y="${PT + ch + 3}" text-anchor="end" fill="var(--mute)" font-size="10">0</text>`;
+
+    // Lines
+    activeEnts.forEach(e => {
+      const pts = e.mentions.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(" ");
+      const isSel = e.id === state.selectedId;
+      const op = isSel ? "1" : "0.82";
+      const sw = isSel ? "2.6" : "1.8";
+      const da = e.dash ? ' stroke-dasharray="4 4"' : "";
+      html += `<polyline points="${pts}" fill="none" stroke="${e.color}" stroke-width="${sw}" opacity="${op}"${da} stroke-linejoin="round" stroke-linecap="round"/>`;
+    });
+  } else {
+    const yAt = v => PT + ((100 - v) / 200) * ch;
+    const y0 = yAt(0);
+
+    // Positive / Negative tint areas
+    html += `<rect x="${PL}" y="${PT}" width="${cw}" height="${(y0 - PT).toFixed(1)}" fill="var(--dn)" opacity="0.06"/>`;
+    html += `<rect x="${PL}" y="${y0.toFixed(1)}" width="${cw}" height="${(PT + ch - y0).toFixed(1)}" fill="var(--up)" opacity="0.06"/>`;
+
+    // Axis & labels
+    html += `<line x1="${PL}" y1="${PT}" x2="${W - PR}" y2="${PT}" stroke="var(--line)" stroke-width="1" opacity="0.4"/>`;
+    html += `<line x1="${PL}" y1="${y0.toFixed(1)}" x2="${W - PR}" y2="${y0.toFixed(1)}" stroke="var(--line)" stroke-width="1.2"/>`;
+    html += `<line x1="${PL}" y1="${PT + ch}" x2="${W - PR}" y2="${PT + ch}" stroke="var(--line)" stroke-width="1" opacity="0.4"/>`;
+    html += `<text x="${PL - 8}" y="${PT + 6}" text-anchor="end" fill="var(--mute)" font-size="10">+100</text>`;
+    html += `<text x="${PL - 8}" y="${y0 + 3}" text-anchor="end" fill="var(--mute)" font-size="10">0</text>`;
+    html += `<text x="${PL - 8}" y="${PT + ch + 3}" text-anchor="end" fill="var(--mute)" font-size="10">-100</text>`;
+    html += `<text x="${PL + 6}" y="${PT + 14}" fill="var(--dn)" opacity="0.7" font-size="10">positivo</text>`;
+    html += `<text x="${PL + 6}" y="${PT + ch - 6}" fill="var(--up)" opacity="0.7" font-size="10">negativo</text>`;
+
+    // General average dashed line
+    const gPts = GENERAL_SENT.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(" ");
+    html += `<polyline points="${gPts}" fill="none" stroke="var(--fl)" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.75"/>`;
+
+    // Entity lines
+    activeEnts.forEach(e => {
+      const pts = e.sentiment.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(" ");
+      const isSel = e.id === state.selectedId;
+      const op = isSel ? "1" : "0.82";
+      const sw = isSel ? "2.6" : "1.8";
+      const da = e.dash ? ' stroke-dasharray="4 4"' : "";
+      html += `<polyline points="${pts}" fill="none" stroke="${e.color}" stroke-width="${sw}" opacity="${op}"${da} stroke-linejoin="round" stroke-linecap="round"/>`;
+    });
+  }
+
+  // X labels
+  DAYS.forEach((d, i) => {
+    html += `<text x="${xAt(i).toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="var(--mute)" font-size="10">${d}</text>`;
+  });
+
+  // Hover guideline (hidden by default)
+  html += `<line id="hover-line" x1="0" y1="${PT}" x2="0" y2="${PT + ch}" stroke="var(--mute)" stroke-width="1" stroke-dasharray="2 3" opacity="0"/>`;
+  svg.innerHTML = html;
+
+  // Bind hover tooltip
+  const box = $("chart-box"), tip = $("ctip");
+  box.onpointermove = ev => {
+    const r = svg.getBoundingClientRect();
+    const relX = ((ev.clientX - r.left) / r.width) * W;
+    const idx = Math.max(0, Math.min(DAYS.length - 1, Math.round(((relX - PL) / cw) * (DAYS.length - 1))));
+    const hl = $("hover-line");
+    if (hl) {
+      const gx = xAt(idx).toFixed(1);
+      hl.setAttribute("x1", gx);
+      hl.setAttribute("x2", gx);
+      hl.setAttribute("opacity", "0.7");
+    }
+    const selEnt = ENTITIES.find(e => e.id === state.selectedId) || activeEnts[0];
+    if (selEnt) {
+      const val = isSent ? selEnt.sentiment[idx] : selEnt.mentions[idx];
+      const valStr = isSent ? (val > 0 ? `+${val}` : `${val}`) : `${val} menciones`;
+      tip.innerHTML = `<span>${DAYS[idx]}</span><b>${esc(selEnt.name)} ${valStr} · ${selEnt.mentions[idx]} titulares</b>`;
+      tip.style.display = "block";
+      const pct = idx / (DAYS.length - 1);
+      tip.style.left = pct < 0.65 ? `calc(${pct * 100}% + 10px)` : "auto";
+      tip.style.right = pct < 0.65 ? "auto" : `calc(${(1 - pct) * 100}% + 10px)`;
+    }
+  };
+  box.onpointerleave = () => {
+    const hl = $("hover-line");
+    if (hl) hl.setAttribute("opacity", "0");
+    tip.style.display = "none";
+  };
+}
+
+function renderStackedBars() {
+  if (state.mode !== "sentimiento") return;
+  const ent = ENTITIES.find(e => e.id === state.selectedId) || ENTITIES[0];
+  $("rep-title").textContent = `Reparto del sentimiento · ${ent.name}`;
+  $("bars-wrap").innerHTML = ent.breakdown.map((b, i) => {
+    const tot = b[0] + b[1] + b[2] || 1;
+    const pNeg = (b[0] / tot * 100).toFixed(1);
+    const pNeu = (b[1] / tot * 100).toFixed(1);
+    const pPos = (b[2] / tot * 100).toFixed(1);
+    return `<div class="bcol" title="${DAYS[i]}: ${b[0]}% NEG · ${b[1]}% NEU · ${b[2]}% POS">
+      <div class="bstack">
+        <div class="bseg-neg" style="height:${pNeg}%"></div>
+        <div class="bseg-neu" style="height:${pNeu}%"></div>
+        <div class="bseg-pos" style="height:${pPos}%"></div>
+      </div>
+      <span class="blbl">${DAYS[i].replace(" nov", "").replace(" dic", "")}</span>
+    </div>`;
+  }).join("");
+}
+
+function miniSpark(vals, color) {
+  const mn = Math.min(...vals), mx = Math.max(...vals), rng = mx - mn || 1;
+  const pts = vals.map((v, i) => `${(i / (vals.length - 1) * 54).toFixed(1)},${(16 - ((v - mn) / rng) * 14).toFixed(1)}`).join(" ");
+  return `<svg class="rspark" viewBox="0 0 54 18"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+
+function renderRanking() {
+  const isSent = state.mode === "sentimiento";
+  $("rank-title").textContent = isSent ? "Ranking por sentimiento" : "Ranking de entidades";
+  $("rank-sub").textContent = isSent
+    ? "Promedio del período · solo entidades con 5 o más menciones"
+    : "Cambio vs período anterior";
+
+  const btns = $("rank-seg").querySelectorAll("button");
+  btns[0].textContent = isSent ? "Más negativo" : "Top";
+  btns[1].textContent = isSent ? "Más positivo" : "En alza";
+
+  let list = [...ENTITIES];
+  if (!isSent) {
+    list.sort((a, b) => state.rankTab === "a" ? b.total - a.total : b.delta - a.delta);
+    $("rlist").innerHTML = list.slice(0, 6).map((e, i) => {
+      const chgCls = e.delta > 0 ? "up" : e.delta < 0 ? "dn" : "fl";
+      const chgTxt = e.delta > 0 ? `▲ +${e.delta}%` : e.delta < 0 ? `▼ ${Math.abs(e.delta)}%` : `● 0%`;
+      return `<div class="rrow${e.id === state.selectedId ? " on" : ""}" data-id="${e.id}">
+        <span class="rnum">${i + 1}</span>
+        <span class="rn">${esc(e.name)}</span>
+        ${miniSpark(e.mentions, e.color)}
+        <span class="rcnt">${e.total}</span>
+        <span class="rchg ${chgCls}">${chgTxt}</span>
+      </div>`;
+    }).join("");
+  } else {
+    list.sort((a, b) => state.rankTab === "a" ? a.avgSent - b.avgSent : b.avgSent - a.avgSent);
+    $("rlist").innerHTML = list.slice(0, 6).map((e, i) => {
+      const isNeg = e.avgSent < 0;
+      const pct = Math.min(50, Math.abs(e.avgSent) / 100 * 50).toFixed(1);
+      const valTxt = (e.avgSent > 0 ? "+" : "") + e.avgSent;
+      return `<div class="rrow-s${e.id === state.selectedId ? " on" : ""}" data-id="${e.id}">
+        <span class="rnum">${i + 1}</span>
+        <span class="rn">${esc(e.name)}</span>
+        <div class="sbar-track"><div class="sbar-mid"></div><div class="sbar-fill ${isNeg ? "neg" : "pos"}" style="width:${pct}%"></div></div>
+        <span class="sval ${isNeg ? "neg" : "pos"}">${valTxt}</span>
+      </div>`;
+    }).join("");
+  }
+
+  $("rlist").querySelectorAll("[data-id]").forEach(row => {
+    row.onclick = () => {
+      state.selectedId = row.dataset.id;
+      if (!state.activeIds.includes(state.selectedId)) {
+        state.activeIds = [...state.activeIds.slice(0, 4), state.selectedId];
+      }
+      renderAll();
+    };
+  });
+}
+
+function renderHeadlines() {
+  const ent = ENTITIES.find(e => e.id === state.selectedId) || ENTITIES[0];
+  $("hl-title").textContent = `Titulares de ${ent.name}`;
+  $("hl-sub").textContent = state.mode === "sentimiento"
+    ? "Se actualiza al elegir una entidad o hacer clic en un día del gráfico"
+    : "Al elegir una entidad del ranking o del gráfico, aquí aparecen sus titulares";
+
+  let items = [...ent.headlines];
+  if (state.sec !== "all") {
+    const f = items.filter(h => h.sec === state.sec);
+    if (f.length) items = f;
+  }
+  if (state.hlTab === "neg") items.sort((a, b) => a.s - b.s);
+
+  $("hlist").innerHTML = items.map(h => {
+    const cls = h.s <= -10 ? "neg" : h.s >= 10 ? "pos" : "neu";
+    const lbl = h.s <= -10 ? `NEG ${h.s}` : h.s >= 10 ? `POS +${h.s}` : `NEU ${h.s >= 0 ? "+" + h.s : h.s}`;
+    return `<div class="hrow">
+      <span class="hdate">${esc(h.d)}</span>
+      <span class="hsec">${esc(h.sec)}</span>
+      <div class="htitle"><a href="#noticias" onclick="return false">${esc(h.t)}</a></div>
+      <span class="hsent ${cls}">${lbl}</span>
+    </div>`;
+  }).join("");
+}
+
+function renderKPIs() {
+  const mult = state.range === "hoy" ? 0.16 : state.range === "30d" ? 4.1 : 1;
+  const srcMult = state.src === "all" ? 1 : 0.28;
+  const tit = Math.round(1842 * mult * srcMult);
+  const ent = Math.round(318 * (state.range === "hoy" ? 0.42 : state.range === "30d" ? 2.1 : 1) * (state.src === "all" ? 1 : 0.65));
+  const sen = state.sec === "deportes" ? 14 : state.sec === "economia" ? -24 : -18;
+  $("k-tit").textContent = tit.toLocaleString("es-CL");
+  $("k-ent").textContent = ent.toLocaleString("es-CL");
+  $("k-sen").textContent = (sen > 0 ? "+" : "") + sen;
+  $("k-sen").className = "kv " + (sen < 0 ? "neg" : "pos");
+}
+
+function renderAll() {
+  renderKPIs();
+  renderPills();
+  renderChart();
+  renderStackedBars();
+  renderRanking();
+  renderHeadlines();
+}
+
+// Controls
+$("mode-seg").onclick = e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  state.mode = b.dataset.m;
+  $("mode-seg").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  renderAll();
+};
+
+$("rank-seg").onclick = e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  state.rankTab = b.dataset.rk;
+  $("rank-seg").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  renderRanking();
+};
+
+$("hl-seg").onclick = e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  state.hlTab = b.dataset.h;
+  $("hl-seg").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  renderHeadlines();
+};
+
+$("rng-seg").onclick = e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  state.range = b.dataset.r;
+  $("rng-seg").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  $("custom-bar").classList.toggle("open", state.range === "custom");
+  const labels = { hoy: "2 dic 2026", "7d": "25 nov – 1 dic 2026", "30d": "2 nov – 1 dic 2026", custom: "24–30 nov 2026" };
+  $("drange").textContent = labels[state.range];
+  renderAll();
+};
+
+$("gran-seg").onclick = e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  state.gran = b.dataset.g;
+  $("gran-seg").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  renderChart();
+};
+
+$("cgran-seg").onclick = e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  $("cgran-seg").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+};
+
+document.querySelectorAll(".pchip").forEach(c => {
+  c.onclick = () => {
+    document.querySelectorAll(".pchip").forEach(x => x.classList.remove("on"));
+    c.classList.add("on");
+    $("drange").textContent = c.dataset.p + " 2026";
+    renderAll();
+  };
+});
+
+$("f-src").onchange = e => { state.src = e.target.value; renderAll(); };
+$("f-sec").onchange = e => { state.sec = e.target.value; renderAll(); };
+
+function openModal() {
+  $("modal-body").innerHTML = ENTITIES.map((e, i) => `
+    <div class="rrow${e.id === state.selectedId ? " on" : ""}" data-id="${e.id}">
+      <span class="rnum">${i + 1}</span>
+      <span class="rn">${esc(e.name)}</span>
+      ${miniSpark(e.mentions, e.color)}
+      <span class="rcnt">${e.total}</span>
+      <span class="rchg ${e.delta > 0 ? "up" : e.delta < 0 ? "dn" : "fl"}">${e.delta > 0 ? "+" + e.delta : e.delta}%</span>
+    </div>
+  `).join("");
+  $("modal-body").querySelectorAll("[data-id]").forEach(r => {
+    r.onclick = () => {
+      state.selectedId = r.dataset.id;
+      if (!state.activeIds.includes(state.selectedId)) {
+        state.activeIds = [...state.activeIds.slice(0, 4), state.selectedId];
+      }
+      $("modal-bg").classList.remove("open");
+      renderAll();
+    };
+  });
+  $("modal-bg").classList.add("open");
+}
+
+$("btn-all").onclick = openModal;
+$("modal-x").onclick = () => $("modal-bg").classList.remove("open");
+$("modal-bg").onclick = e => { if (e.target === $("modal-bg")) $("modal-bg").classList.remove("open"); };
+
+renderAll();
+</script>
+</body>
+</html>
