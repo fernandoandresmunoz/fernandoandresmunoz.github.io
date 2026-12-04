@@ -196,7 +196,7 @@ h1 em{font-style:italic;font-weight:500;background:linear-gradient(100deg,var(--
 .sent-controls{display:flex;gap:8px;align-items:center}
 .sent-controls select{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px;font:500 11px Inter,sans-serif}
 .sent-empty{padding:28px;text-align:center;color:var(--mute)}
-@media (max-width:640px){.hrow{grid-template-columns:auto auto 1fr;gap:8px}.hrow .hsent{grid-column:3;justify-self:end}}
+@media (max-width:640px){#view-seg{flex-wrap:wrap}.hrow{grid-template-columns:auto auto 1fr;gap:8px}.hrow .hsent{grid-column:3;justify-self:end}}
 .hdate{font:500 12px Inter,sans-serif;color:var(--mute);white-space:nowrap}
 .hsec{display:inline-flex;justify-content:center;padding:3px 9px;border-radius:6px;background:var(--card2);border:1px solid var(--line);color:var(--mute);font:600 11px Inter,sans-serif;white-space:nowrap}
 .htitle{font:500 14px/1.35 Inter,sans-serif;color:var(--ink)}
@@ -242,6 +242,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 44px;colo
         <div class="seg" id="view-seg" role="group" aria-label="Vista de noticias">
           <button data-view="daily" class="on">Diaria</button>
           <button data-view="monthly">Comparativa mensual</button>
+          <button data-view="weekly">Comparativa semanal</button>
           <button data-view="sentiment">Sentimiento</button>
         </div>
         <label class="opt"><span>Fuente:</span><select id="f-src" aria-label="Fuente"><option value="82">Emol · 82</option><option value="107">Radio Bío-Bío · 107</option></select></label>
@@ -355,7 +356,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 44px;colo
           <div class="pt" id="chart-title">Tendencia de entidades</div>
           <div class="ps" id="chart-sub">Menciones por día · elige hasta 5</div>
         </div>
-        <div class="chart-tools"><label class="monthly-chart-toggle" id="monthly-chart-toggle"><input type="checkbox" id="include-current-month"> Incluir mes actual</label><span class="opt"><span id="source-label">Emol</span> · API de ranking</span></div>
+        <div class="chart-tools"><label class="monthly-chart-toggle" id="period-chart-toggle"><input type="checkbox" id="include-current-period"><span id="include-current-period-label">Incluir mes actual</span></label><span class="opt"><span id="source-label">Emol</span> · API de ranking</span></div>
       </div>
 
       <div class="chart-box" id="chart-box">

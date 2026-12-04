@@ -101,11 +101,14 @@ def build_source(source, today, as_of):
     recent_start = today - timedelta(days=DAYS - 1)
     days = []
     articles_by_month = {}
+    articles_by_week = {}
     target = HISTORY_START
     while target <= today:
         articles = get_articles(target, domain_id)
         month = target.strftime("%Y-%m")
         articles_by_month.setdefault(month, []).extend(articles)
+        week_start = target - timedelta(days=target.weekday())
+        articles_by_week.setdefault(week_start, []).extend(articles)
         if target >= recent_start:
             ranking = get_ranking(articles, domain_id)
             compact_articles = [compact_article(article) for article in articles]
@@ -130,6 +133,21 @@ def build_source(source, today, as_of):
         })
         print(f"{name} {month}: {len(articles)} artículos, {len(months[-1]['ranking_entidades'])} entidades", flush=True)
 
+    weeks = []
+    for week_start, articles in sorted(articles_by_week.items()):
+        week_end = min(week_start + timedelta(days=6), today)
+        ranking = get_ranking(articles, domain_id)
+        weeks.append({
+            "week_start": week_start.isoformat(),
+            "from": max(week_start, HISTORY_START).isoformat(),
+            "to": week_end.isoformat(),
+            "count": len(articles),
+            "complete": week_start >= HISTORY_START and week_end == week_start + timedelta(days=6),
+            "ranking_entidades": ranking.get("ranking_entidades", []),
+            "ranking_relaciones": ranking.get("ranking_relaciones", []),
+        })
+        print(f"{name} semana {week_start}: {len(articles)} artículos, {len(weeks[-1]['ranking_entidades'])} entidades", flush=True)
+
     all_articles = [article for day in days for article in day["articles"]]
     return {
         "source": name,
@@ -138,6 +156,7 @@ def build_source(source, today, as_of):
         "previous_24h": window_snapshot(all_articles, as_of-timedelta(hours=48), as_of-timedelta(hours=24), domain_id),
         "days": days,
         "months": months,
+        "weeks": weeks,
         "history_start": HISTORY_START.isoformat(),
         "count": sum(day["count"] for day in days),
     }
