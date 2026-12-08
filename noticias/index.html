@@ -218,6 +218,7 @@ h1 em{font-style:italic;font-weight:500;background:linear-gradient(100deg,var(--
 .wire-note{text-align:center;color:var(--mute);font-size:11px;margin:16px 0 4px}
 footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 44px;color:var(--mute);font-size:13px;text-align:center}
 </style>
+<link rel="stylesheet" href="/noticias/presence.css">
 </head>
 <body>
 <div class="wrap">
@@ -351,6 +352,10 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 44px;colo
   <section class="main-grid" id="main-grid">
     <!-- Tendencia basada en apariciones devueltas por la API de ranking -->
     <div class="panel">
+      <div class="seg chart-mode" id="chart-mode" role="group" aria-label="Modo del gráfico" style="display:none">
+        <button type="button" data-cm="trend" class="on">Tendencia</button>
+        <button type="button" data-cm="presence">Presencia</button>
+      </div>
       <div class="ph">
         <div>
           <div class="pt" id="chart-title">Tendencia de entidades</div>
@@ -365,6 +370,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 44px;colo
       </div>
 
       <div class="pills" id="entity-pills"></div>
+      <div class="presence-view" id="presence-view" style="display:none"></div>
 
     </div>
 
@@ -382,6 +388,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 44px;colo
       </div>
       <div class="rlist" id="rlist"></div>
       <button class="btn-all" id="btn-all">Ver todas las entidades →</button>
+      <div id="presence-detail" style="display:none"></div>
     </div>
   </section>
 
@@ -414,5 +421,6 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 44px;colo
 <footer class="wrap">© Páginas &amp; Precios · Monitor de noticias y entidades en medios de Chile.</footer>
 
 <script src="/noticias/app.js"></script>
+<script src="/noticias/presence.js"></script>
 </body>
 </html>
