@@ -53,18 +53,33 @@
   const fmt = v => num(v).toLocaleString("es-CL");
   const pct = v => v.toLocaleString("es-CL", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
   const isMedia = () => state.view === "media";
+  const isDaily = () => M.tab === "daily";
   const isWeekly = () => M.tab === "weekly";
 
   const M = { tab: "weekly", alias: true, noise: true, seasonal: false, pct: false, promoted: true, chart: "mentions", pin: null, hover: null };
   let names = new Map();
 
-  // Semana o mes más reciente de un medio, aunque esté en curso
+  // Día (últimas 24h), semana o mes más reciente de un medio, aunque esté en curso
   function pick(src) {
+    if (isDaily()) {
+      if (src.rolling_24h && ((src.rolling_24h.ranking_entidades || []).length || src.rolling_24h.count)) return src.rolling_24h;
+      const d = src.days || [];
+      return d.length ? d[d.length - 1] : null;
+    }
     const list = (isWeekly() ? src.weeks : src.months) || [];
     return list.length ? list[list.length - 1] : null;
   }
-  const partialOf = p => (isWeekly() ? !p.complete : p.month === dayKey(now).slice(0, 7));
-  const labelOf = p => (isWeekly() ? weekRangeLabel(p) : monthLabel(p.month));
+  const partialOf = p => (isDaily() ? false : isWeekly() ? !p.complete : p.month === dayKey(now).slice(0, 7));
+  const labelOf = p => {
+    if (isDaily()) {
+      if (p.from && p.to) {
+        const a = p.from.slice(0, 10), b = p.to.slice(0, 10);
+        return a === b ? dateLabel(parseDay(b)) : `${dateLabel(parseDay(a))} – ${dateLabel(parseDay(b))}`;
+      }
+      return p.date ? dateLabel(parseDay(p.date)) : "Últimas 24h";
+    }
+    return isWeekly() ? weekRangeLabel(p) : monthLabel(p.month);
+  };
 
   function collect() {
     return sources.filter(s => !EXCLUDE.has(Number(s.domain_id))).map(src => {
@@ -152,7 +167,7 @@
     const body = has
       ? c.rows.map(r => rowHtml(r, { max, common })).join("") + Array.from({ length: SHOW - c.rows.length }, () => `<div class="tm-row empty"><span class="tm-rk">·</span><span class="tm-nm">—</span></div>`).join("")
       : `<div class="tm-row empty"><span class="tm-nm">Sin entidades</span></div>`;
-    const where = isWeekly() ? "semanal" : "mensual";
+    const where = isDaily() ? "diaria" : isWeekly() ? "semanal" : "mensual";
     return `<article class="tm-card"><div class="tm-ch"><div class="tm-cn"><h3>${esc(c.name)}</h3><small>${esc(sub)}${M.promoted && prom ? ` <em>↑${prom}</em>` : ""}</small></div>` +
       `<div class="tm-cr">${c.meta.c ? `<span class="tm-flag">${c.meta.f} ${esc(c.meta.c)}</span>` : ""}` +
       `<button type="button" class="tm-go" data-go="${c.id}" title="Abrir la comparativa ${where} de ${esc(c.name)}" aria-label="Abrir la comparativa ${where} de ${esc(c.name)}">↗</button></div></div>` +
@@ -161,7 +176,7 @@
 
   function render() {
     if (!sources.length) { root.innerHTML = `<p class="ps">Cargando medios…</p>`; return; }
-    const w = isWeekly(), unit = w ? "semana" : "mes";
+    const d = isDaily(), w = isWeekly(), unit = d ? "día" : w ? "semana" : "mes";
     const { cards, info } = pipeline(collect());
     const live = cards.filter(c => c.rows.length), n = live.length;
     const stats = regionalStats(cards);
@@ -215,12 +230,12 @@
 
     root.innerHTML =
       `<div class="tm-top"><div class="tm-top-l">` +
-      `<div class="tm-pills"><span class="tm-pill r"><i class="tm-pulse"></i>${w ? "Semana" : "Mes"} más reciente${range ? " · " + esc(range) : ""}${anyPartial ? " · en curso" : ""}</span>` +
+      `<div class="tm-pills"><span class="tm-pill r"><i class="tm-pulse"></i>${d ? "Últimas 24 horas" : (w ? "Semana" : "Mes") + " más reciente"}${range ? " · " + esc(range) : ""}${anyPartial ? " · en curso" : ""}</span>` +
       `<span class="tm-pill g">Buffer: ${info.buffer || 0} → top ${SHOW}</span><span class="tm-st">${n} medios activos · ${fmt(headlines)} titulares</span></div>` +
       `<h2 class="tm-h">Monitor regional de medios${codes ? `<span class="tm-cty">${esc(codes)}</span>` : ""}</h2>` +
       `<p class="tm-p">Usa todas las entidades que la API devuelve por medio: fusiona alias, descarta el ruido y <b>promueve</b> los puestos #${SHOW + 1} en adelante para mantener siempre ${SHOW} filas.</p></div>` +
       `<div class="tm-ban ${ban.cls}"><span class="tm-ban-i">${ban.ic}</span><div><div class="tm-ban-t">${ban.t}</div><div class="tm-ban-h">${ban.h}</div></div></div></div>` +
-      `<div class="tm-bar"><div class="seg" role="group" aria-label="Periodo"><button type="button" data-mt="weekly" class="${w ? "on" : ""}">Última semana</button><button type="button" data-mt="monthly" class="${w ? "" : "on"}">Último mes</button></div></div>` +
+      `<div class="tm-bar"><div class="seg" role="group" aria-label="Periodo"><button type="button" data-mt="daily" class="${d ? "on" : ""}">Último día</button><button type="button" data-mt="weekly" class="${w ? "on" : ""}">Última semana</button><button type="button" data-mt="monthly" class="${!d && !w ? "on" : ""}">Último mes</button></div></div>` +
       `<section class="tm-box"><div class="tm-boxh"><span class="tm-up">Controles del pipeline</span><span class="tm-pill g tm-prom">↑ ${info.promoted} promovidas desde #${SHOW + 1}+</span>` +
       `<button type="button" class="tm-reset" data-reset hidden>✕ Limpiar filtro cruzado (<span data-reset-l></span>)</button></div>` +
       `<div class="tm-tgs">${toggle("alias", "Consolidar alias", M.alias, "g", M.alias ? "ON" : "OFF")}${toggle("noise", "Ocultar ruido", M.noise, "r", M.noise ? "ON" : "OFF")}` +
@@ -260,6 +275,10 @@
     sel.dispatchEvent(new Event("change"));
     const btn = $("view-seg").querySelector(`[data-view="${M.tab}"]`);
     if (btn && !btn.disabled) btn.click();
+    if (isDaily()) {
+      const rBtn = $("range-controls") && $("range-controls").querySelector('[data-r="hoy"]');
+      if (rBtn) rBtn.click();
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
