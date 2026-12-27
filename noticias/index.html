@@ -219,6 +219,7 @@ h1 em{font-style:italic;font-weight:500;background:linear-gradient(100deg,var(--
 footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 44px;color:var(--mute);font-size:13px;text-align:center}
 </style>
 <link rel="stylesheet" href="/noticias/presence.css">
+<link rel="stylesheet" href="/noticias/media.css">
 </head>
 <body>
 <div class="wrap">
@@ -245,6 +246,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 44px;colo
           <button data-view="monthly">Comparativa mensual</button>
           <button data-view="weekly">Comparativa semanal</button>
           <button data-view="sentiment">Sentimiento</button>
+          <button data-view="media">Medios</button>
         </div>
         <label class="opt"><span>Fuente:</span><select id="f-src" aria-label="Fuente"><option value="82">Emol · 82</option><option value="107">Radio Bío-Bío · 107</option></select></label>
       </div>
@@ -301,6 +303,8 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 44px;colo
       <div class="ks" id="k-window">Últimos 7 días</div>
     </div>
   </section>
+
+  <section class="mx-view" id="media-view" style="display:none" aria-label="Comparación entre medios"></section>
 
   <section class="sentiment-view" id="sentiment-view" aria-label="Análisis de sentimiento">
     <div class="sentiment-kpis">
@@ -422,5 +426,6 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 44px;colo
 
 <script src="/noticias/app.js"></script>
 <script src="/noticias/presence.js"></script>
+<script src="/noticias/media.js"></script>
 </body>
 </html>
