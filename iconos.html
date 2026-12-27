@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Monitor de Noticias · Íconos Pixel SVG</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --card: #161a24;
+      --border: #252b3b;
+      --text: #e6e9ef;
+      --muted: #8b93a7;
+      --accent: #e11d48;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    h1 {
+      font-size: 16px;
+      margin: 0 0 4px;
+      letter-spacing: 0.4px;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      max-width: 960px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .entity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .icon-box {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      background: #0b0d13;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .icon-box svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    .count {
+      color: var(--muted);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <h1>Entidades · Pixel SVG (8×8)</h1>
+  <div class="sub">Liviano, nítido con <code>shape-rendering="crispEdges"</code> y fácil de mantener en un solo diccionario JS.</div>
+
+  <div class="grid" id="list"></div>
+
+  <script>
+    // Cada carácter representa 1 píxel ('.' = transparente)
+    const PALETTE = {
+      W: "#f8fafc", // blanco
+      K: "#1e293b", // negro/carbón
+      R: "#e11d48", // rojo / escarlata
+      B: "#2563eb", // azul
+      C: "#38bdf8", // celeste
+      Y: "#facc15", // amarillo
+      G: "#22c55e", // verde
+      S: "#94a3b8", // gris/plata
+      O: "#f97316", // naranja
+      P: "#a855f7"  // púrpura
+    };
+
+    const SPRITES = {
+      // Clubes (escudos 8x8)
+      boca: [
+        ".BBBBBB.",
+        "BBBBBBBB",
+        "YYYYYYYY",
+        "YYYYYYYY",
+        "BBBBBBBB",
+        ".BBBBBB.",
+        "..BBBB..",
+        "...BB..."
+      ],
+      river: [
+        ".WWWWWW.",
+        "WWRWWWW.",
+        "WWWRWWWW",
+        "WWWWRWWW",
+        "WWWWWRWW",
+        ".WWWWWR.",
+        "..WWWW..",
+        "...WW..."
+      ],
+      vasco: [
+        ".KKKKKK.",
+        "KKKKKWKK",
+        "KKKWWKKK",
+        "KKRWWKKK",
+        "KWWRWKKK",
+        ".WKKKKK.",
+        "..KKKK..",
+        "...KK..."
+      ],
+      colocolo: [
+        ".WWWWWW.",
+        "WKWWWWKW",
+        "WKKKKKKW",
+        "WWRWWWRW",
+        "WWWWWWWW",
+        ".WWWWWW.",
+        "..WWWW..",
+        "...WW..."
+      ],
+
+      // Países (banderas 8x6 centradas)
+      chile: [
+        "........",
+        ".BBWWWWW",
+        ".BBWWWWW",
+        ".BWWRRRR",
+        ".RRRRRRR",
+        ".RRRRRRR",
+        "........",
+        "........"
+      ],
+      argentina: [
+        "........",
+        "CCCCCCCC",
+        "CCCCCCCC",
+        "WWWYYWWW",
+        "CCCCCCCC",
+        "CCCCCCCC",
+        "........",
+        "........"
+      ],
+      brasil: [
+        "........",
+        "GGGGGGGG",
+        "GGYYYYGG",
+        "GYBBBBYG",
+        "GGYYYYGG",
+        "GGGGGGGG",
+        "........",
+        "........"
+      ],
+      eeuu: [
+        "........",
+        "BBRRRRRR",
+        "BBWWWWWW",
+        "BBRRRRRR",
+        "WWWWWWWW",
+        "RRRRRRRR",
+        "........",
+        "........"
+      ],
+
+      // Categorías / temas
+      gobierno: [
+        "...SS...",
+        "..SSSS..",
+        ".SSSSSS.",
+        "SSSSSSSS",
+        ".W.WW.W.",
+        ".W.WW.W.",
+        ".W.WW.W.",
+        "SSSSSSSS"
+      ],
+      justicia: [
+        "...YY...",
+        ".YYYYYY.",
+        ".Y.YY.Y.",
+        "YYY..YYY",
+        "S.S..S.S",
+        "...YY...",
+        "..YYYY..",
+        ".YYYYYY."
+      ],
+      copa: [
+        ".YYYYYY.",
+        "Y.YYYY.Y",
+        ".YYYYYY.",
+        "..YYYY..",
+        "...YY...",
+        "...YY...",
+        "..YYYY..",
+        ".YYYYYY."
+      ],
+      crisis_rio: [
+        "........",
+        ".C.CC.C.",
+        "CC.CC.CC",
+        "..OOOO..",
+        ".O.RR.O.",
+        "CC.RR.CC",
+        ".C.CC.C.",
+        "........"
+      ],
+      persona: [
+        "..SSSS..",
+        ".SWWWWS.",
+        ".SWWWWS.",
+        "..SSSS..",
+        "........",
+        ".BBBBBB.",
+        "BBBBBBBB",
+        "BBBBBBBB"
+      ]
+    };
+
+    const ALIASES = {
+      "la argentina": "argentina",
+      "ee.uu": "eeuu",
+      "vasco da gama": "vasco",
+      "colo colo": "colocolo",
+      "copa libertadores": "copa",
+      "copa sudamericana": "copa",
+      "mapocho": "crisis_rio",
+      "los bronces": "crisis_rio",
+      "anglo american": "crisis_rio",
+      "lionel messi": "persona",
+      "messi": "persona",
+      "kast": "persona",
+      "milei": "persona",
+      "leon xiv": "persona"
+    };
+
+    function renderPixelSVG(name) {
+      const key = name.toLowerCase().trim();
+      const spriteKey = SPRITES[key] ? key : (ALIASES[key] || "persona");
+      const rows = SPRITES[spriteKey];
+      const size = rows.length;
+      let rects = "";
+
+      for (let y = 0; y < size; y++) {
+        for (let x = 0; x < rows[y].length; x++) {
+          const ch = rows[y][x];
+          if (ch !== "." && PALETTE[ch]) {
+            rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="${PALETTE[ch]}"/>`;
+          }
+        }
+      }
+
+      return `<svg viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
+    }
+
+    // Demo de entidades
+    const demo = [
+      { nombre: "Chile", count: 82 },
+      { nombre: "Mapocho", count: 60 },
+      { nombre: "Boca", count: 67 },
+      { nombre: "River", count: 64 },
+      { nombre: "Vasco da Gama", count: 35 },
+      { nombre: "Colo Colo", count: 31 },
+      { nombre: "Argentina", count: 34 },
+      { nombre: "Brasil", count: 54 },
+      { nombre: "EE.UU", count: 45 },
+      { nombre: "Gobierno", count: 38 },
+      { nombre: "Justicia", count: 41 },
+      { nombre: "Copa Libertadores", count: 29 },
+      { nombre: "Lionel Messi", count: 50 }
+    ];
+
+    const listEl = document.getElementById("list");
+    listEl.innerHTML = demo.map(item => `
+      <div class="card">
+        <div class="entity">
+          <div class="icon-box">${renderPixelSVG(item.nombre)}</div>
+          <span>${item.nombre}</span>
+        </div>
+        <span class="count">${item.count}</span>
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>
