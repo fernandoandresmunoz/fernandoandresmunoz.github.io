@@ -154,8 +154,17 @@ h1 em{font-style:italic;font-weight:500;background:linear-gradient(100deg,var(--
 .month-card small{display:block;color:var(--mute);font-size:11px;margin:3px 0 10px}
 .month-card ol{list-style:none;padding:0;display:flex;flex-direction:column;gap:5px}
 .month-card li{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:11px;padding:5px 6px;border-radius:7px}
-.month-card li[data-entity]{cursor:pointer}.month-card li[data-entity]:hover{background:var(--hov);color:var(--ink)}
+.month-card li[data-entity],.month-card li[data-gk]{cursor:pointer}.month-card li[data-entity]:hover,.month-card li[data-gk]:hover{background:var(--hov);color:var(--ink)}
+.month-card li[data-gk].on{background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 45%,transparent)}
 .month-card li b{color:var(--ink);font-weight:700}.month-card li.empty{font-style:italic}
+.gx-view{margin-top:20px}
+.g-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.g-opts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.g-tg{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:600 12px Inter,sans-serif;cursor:pointer;transition:all .15s}
+.g-tg:hover{color:var(--ink);border-color:var(--acc)}
+.g-tg.on{color:var(--ink);border-color:color-mix(in srgb,var(--acc) 55%,transparent);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.g-tg b{font-size:10px;padding:2px 6px;border-radius:5px;background:var(--card2);color:var(--mute)}
+.g-tg.on b{background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--acc)}
 .sentiment-view{display:none;margin-top:20px}
 .sentiment-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
 .sentiment-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:16px;margin-bottom:16px}
@@ -247,6 +256,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 44px;colo
           <button data-view="weekly">Comparativa semanal</button>
           <button data-view="sentiment">Sentimiento</button>
           <button data-view="media">Medios</button>
+          <button data-view="global">Top global</button>
         </div>
         <label class="opt"><span>Fuente:</span><select id="f-src" aria-label="Fuente"><option value="82">Emol · 82</option><option value="107">Radio Bío-Bío · 107</option></select></label>
       </div>
@@ -305,6 +315,7 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 44px;colo
   </section>
 
   <section class="mx-view" id="media-view" style="display:none" aria-label="Comparación entre medios"></section>
+  <section class="mx-view gx-view" id="global-view" style="display:none" aria-label="Comparativa global entre todos los medios"></section>
 
   <section class="sentiment-view" id="sentiment-view" aria-label="Análisis de sentimiento">
     <div class="sentiment-kpis">
@@ -427,5 +438,6 @@ footer{border-top:1px solid var(--line);margin-top:32px;padding:26px 0 44px;colo
 <script src="/noticias/app.js"></script>
 <script src="/noticias/presence.js"></script>
 <script src="/noticias/media.js"></script>
+<script src="/noticias/global.js"></script>
 </body>
 </html>
