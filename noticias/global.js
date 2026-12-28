@@ -1,5 +1,6 @@
-/* Vista «Top global» · gráfico de barras consolidado (presencia / menciones) + tarjetas por mes y por semana
-   consolidadas entre todos los medios. Usa exclusivamente los datos ya cargados en `sources`. */
+/* Vistas «Top global» y «Top Chile» · gráfico de barras consolidado (presencia / menciones),
+   gráficos de línea (titulares y medios) + tarjetas por mes y por semana.
+   Usa exclusivamente los datos ya cargados en `sources`. */
 (function () {
   if (typeof state === "undefined" || typeof renderAll !== "function" || typeof sources === "undefined") return;
   const root = $("global-view");
@@ -7,6 +8,7 @@
 
   const SHOW = 8;
   const EXCLUDE = new Set([83, 62, 112]);
+  const CHILE_IDS = new Set([82, 107, 139]); // Emol, Radio Bío-Bío, Diario Financiero
   const ALIASES = {
     eeuu: "EE.UU", estadosunidos: "EE.UU", anglo: "Anglo American", milei: "Javier Milei",
     bocajuniors: "Boca", riverplate: "River", pena: "Santiago Peña", ueno: "Ueno Bank",
@@ -25,6 +27,32 @@
     "Gran Hermano": "📺", "WhatsApp": "📱", "León XIV": "⛪"
   };
 
+  const VIEWS = {
+    global: {
+      filter: s => !EXCLUDE.has(Number(s.domain_id)),
+      lead: "Presencia y entidades clave entre todos los medios de prensa por mes y por semana.",
+      note: "Entidades y apariciones provienen de las APIs existentes de OneSource. Consolidado entre todos los medios activos.",
+      badgeLabel: "Top 20 global",
+      scopeText: n => `los ${n} medios activos`,
+      titleSuffix: "todos los medios",
+    },
+    chile: {
+      filter: s => CHILE_IDS.has(Number(s.domain_id)),
+      lead: "Presencia y entidades clave en medios de Chile (Emol, Radio Bío-Bío y Diario Financiero) por mes y por semana.",
+      note: "Entidades y apariciones provienen de las APIs existentes de OneSource. Consolidado de Emol, Radio Bío-Bío y Diario Financiero.",
+      badgeLabel: "Top 20 Chile",
+      scopeText: n => `Emol, Radio Bío-Bío y Diario Financiero (${n} medios)`,
+      titleSuffix: "medios de Chile",
+    },
+  };
+
+  const STATES = {
+    global: { tab: "monthly", sub: "rankings", metric: "presence", alias: true, noise: true, pin: null },
+    chile: { tab: "monthly", sub: "rankings", metric: "presence", alias: true, noise: true, pin: null },
+  };
+  const currentState = () => STATES[state.view] || STATES.global;
+  const currentCfg = () => VIEWS[state.view] || VIEWS.global;
+
   const key = s => String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim()
     .replace(/^(la|el|los|las|papa)\s+/, "").replace(/[^a-z0-9]+/g, "");
   const ICONS = {};
@@ -33,13 +61,10 @@
   const num = v => Number(v) || 0;
   const fmt = v => num(v).toLocaleString("es-CL");
 
-  const G = { tab: "monthly", sub: "rankings", metric: "presence", alias: true, noise: true, pin: null };
-
-  function buildPeriods() {
-    const activeSources = sources.filter(s => !EXCLUDE.has(Number(s.domain_id)));
+  function buildPeriods(cfg, G) {
+    const activeSources = sources.filter(cfg.filter);
     const isWeekly = G.tab === "weekly";
     const byKey = new Map();
-    const globalTotals = new Map();
 
     activeSources.forEach(src => {
       const list = (isWeekly ? src.weeks : src.months) || [];
@@ -84,17 +109,6 @@
             const topVar = [...ent.variants.entries()].sort((a, b) => b[1] - a[1])[0];
             if (topVar) ent.name = topVar[0];
           }
-
-          let gt = globalTotals.get(ek);
-          if (!gt) {
-            gt = { key: ek, name: ent.name, total: 0, periodSet: new Set(), mediaSet: new Set(), merged: false };
-            globalTotals.set(ek, gt);
-          }
-          gt.name = ent.name;
-          gt.total += ap;
-          gt.periodSet.add(pk);
-          gt.mediaSet.add(src.domain_id);
-          if (ent.merged) gt.merged = true;
         });
       });
     });
@@ -118,8 +132,7 @@
       });
     });
 
-    const stats = [...cardStats.values()];
-    return { activeCount: activeSources.length, periods: sorted, stats };
+    return { activeCount: activeSources.length, periods: sorted, stats: [...cardStats.values()] };
   }
 
   function renderLineCard(opts) {
@@ -206,7 +219,7 @@
     };
   }
 
-  function applyHighlight() {
+  function applyHighlight(G) {
     const k = G.pin;
     root.querySelectorAll("li[data-gk]").forEach(li => {
       li.classList.toggle("on", !!k && li.dataset.gk === k);
@@ -219,13 +232,14 @@
 
   function render() {
     if (!sources.length) {
-      root.innerHTML = `<p class="ps">Cargando datos globales…</p>`;
+      root.innerHTML = `<p class="ps">Cargando datos…</p>`;
       return;
     }
+    const cfg = currentCfg(), G = currentState();
     const isWeekly = G.tab === "weekly";
     const isChartsSub = G.sub === "charts";
     const isPres = G.metric === "presence";
-    const { activeCount, periods, stats } = buildPeriods();
+    const { activeCount, periods, stats } = buildPeriods(cfg, G);
     const totalPeriods = Math.max(1, periods.length);
     const curKey = isWeekly ? weekStartKey(now) : dayKey(now).slice(0, 7);
     const unitPlural = isWeekly ? "semanas" : "meses";
@@ -233,11 +247,11 @@
     const toolbarHtml =
       `<div class="g-toolbar">` +
         `<div class="g-opts">` +
-          `<div class="seg" role="group" aria-label="Agrupación global">` +
+          `<div class="seg" role="group" aria-label="Agrupación">` +
             `<button type="button" data-gt="monthly" class="${!isWeekly ? "on" : ""}">Por mes</button>` +
             `<button type="button" data-gt="weekly" class="${isWeekly ? "on" : ""}">Por semana</button>` +
           `</div>` +
-          `<div class="seg" role="group" aria-label="Vista dentro de Top global">` +
+          `<div class="seg" role="group" aria-label="Vista interna">` +
             `<button type="button" data-gs="rankings" class="${!isChartsSub ? "on" : ""}">Rankings</button>` +
             `<button type="button" data-gs="charts" class="${isChartsSub ? "on" : ""}">Titulares y medios</button>` +
           `</div>` +
@@ -260,8 +274,8 @@
       root.innerHTML = toolbarHtml +
         renderLineCard({
           id: "g-tit",
-          title: `Titulares analizados ${isWeekly ? "por semana" : "por mes"}`,
-          subtitle: `Suma total de artículos incluidos en cada ${isWeekly ? "semana" : "mes"} entre todos los medios`,
+          title: `Titulares analizados ${isWeekly ? "por semana" : "por mes"} · ${cfg.titleSuffix}`,
+          subtitle: `Suma total de artículos incluidos en cada ${isWeekly ? "semana" : "mes"} entre ${cfg.scopeText(activeCount)}`,
           badge: `${fmt(totalTit)} titulares acumulados`,
           periods,
           values: counts,
@@ -288,7 +302,6 @@
       return;
     }
 
-    // Top 20 para el gráfico de barras horizontales
     const top20 = [...stats].sort((a, b) =>
       isPres
         ? (b.periodsCount - a.periodsCount || b.total - a.total)
@@ -318,9 +331,9 @@
 
       const rows = top8.length
         ? top8.map(item =>
-          `<li data-gk="${esc(item.key)}" title="Presente en ${item.mediaSet.size} de ${b.mediaSet.size} medios">` +
-          `<span>${esc(item.name)}</span><b>${fmt(item.count)}</b></li>`
-        ).join("")
+            `<li data-gk="${esc(item.key)}" title="Presente en ${item.mediaSet.size} de ${b.mediaSet.size} medios">` +
+            `<span>${esc(item.name)}</span><b>${fmt(item.count)}</b></li>`
+          ).join("")
         : `<li class="empty">Sin entidades</li>`;
 
       return `<article class="month-card">` +
@@ -331,62 +344,64 @@
 
     root.innerHTML = toolbarHtml +
       `<section class="tm-box tm-hero">` +
-      `<div class="tm-boxh">` +
-      `<div>` +
-      `<div class="tm-pills"><span class="tm-pill a">Resumen ejecutivo</span><span class="tm-pill">Top 20 global · ${totalPeriods} ${unitPlural}</span></div>` +
-      `<h2 class="tm-h2">Gráfico consolidado ${isWeekly ? "por semana" : "por mes"}</h2>` +
-      `<p class="tm-p">Consolida entidades entre los ${activeCount} medios activos a lo largo de ${totalPeriods} ${unitPlural}. Haz clic en una barra para resaltarla en las tarjetas.</p>` +
-      `</div>` +
-      `<div class="tm-sw">` +
-      `<button type="button" data-gm="mentions" class="${!isPres ? "on" : ""}">Menciones totales</button>` +
-      `<button type="button" data-gm="presence" class="${isPres ? "on" : ""}">Presencia (X/${totalPeriods} ${unitPlural})</button>` +
-      `</div>` +
-      `</div>` +
-      `<div class="tm-hero-rows">${barsHtml || `<p class="ps">Sin datos.</p>`}</div>` +
+        `<div class="tm-boxh">` +
+          `<div>` +
+            `<div class="tm-pills"><span class="tm-pill a">Resumen ejecutivo</span><span class="tm-pill">${cfg.badgeLabel} · ${totalPeriods} ${unitPlural}</span></div>` +
+            `<h2 class="tm-h2">Gráfico consolidado ${isWeekly ? "por semana" : "por mes"}</h2>` +
+            `<p class="tm-p">Consolida entidades entre ${cfg.scopeText(activeCount)} a lo largo de ${totalPeriods} ${unitPlural}. Haz clic en una barra para resaltarla en las tarjetas.</p>` +
+          `</div>` +
+          `<div class="tm-sw">` +
+            `<button type="button" data-gm="mentions" class="${!isPres ? "on" : ""}">Menciones totales</button>` +
+            `<button type="button" data-gm="presence" class="${isPres ? "on" : ""}">Presencia (X/${totalPeriods} ${unitPlural})</button>` +
+          `</div>` +
+        `</div>` +
+        `<div class="tm-hero-rows">${barsHtml || `<p class="ps">Sin datos.</p>`}</div>` +
       `</section>` +
       `<section class="panel">` +
-      `<div class="ph">` +
-      `<div>` +
-      `<div class="pt">Entidades clave ${isWeekly ? "por semana" : "por mes"} · todos los medios</div>` +
-      `<div class="ps">Top ${SHOW} consolidado de cada ${isWeekly ? "semana" : "mes"} entre los ${activeCount} medios activos, según el ranking de OneSource</div>` +
-      `</div>` +
-      `</div>` +
-      `<div class="month-grid">${cardsHtml}</div>` +
+        `<div class="ph">` +
+          `<div>` +
+            `<div class="pt">Entidades clave ${isWeekly ? "por semana" : "por mes"} · ${cfg.titleSuffix}</div>` +
+            `<div class="ps">Top ${SHOW} consolidado de cada ${isWeekly ? "semana" : "mes"} entre ${cfg.scopeText(activeCount)}, según el ranking de OneSource</div>` +
+          `</div>` +
+        `</div>` +
+        `<div class="month-grid">${cardsHtml}</div>` +
       `</section>`;
 
-    applyHighlight();
+    applyHighlight(G);
   }
 
-  function showGlobal() {
+  function showView() {
     ["sentiment-view", "main-grid", "headlines", "kpis", "custom-bar", "range-controls", "daily-controls", "media-view"].forEach(id => {
       const el = $(id);
       if (el) el.style.display = "none";
     });
     const lab = $("f-src") && $("f-src").closest("label");
     if (lab) lab.style.display = "none";
+    const cfg = currentCfg();
     root.style.display = "block";
     $("page-title").innerHTML = 'Noticias, <em>quién sale en ellas.</em>';
-    $("page-lead").textContent = "Presencia y entidades clave entre todos los medios de prensa por mes y por semana.";
-    $("data-note").textContent = "Entidades y apariciones provienen de las APIs existentes de OneSource. Consolidado entre todos los medios activos.";
+    $("page-lead").textContent = cfg.lead;
+    $("data-note").textContent = cfg.note;
     render();
   }
 
   const baseRenderAll = renderAll;
   renderAll = function () {
-    if (state.view !== "global") {
+    if (state.view !== "global" && state.view !== "chile") {
       root.style.display = "none";
       baseRenderAll();
       return;
     }
     try {
-      showGlobal();
+      showView();
     } catch (error) {
-      console.error("Top global:", error);
-      root.innerHTML = `<p class="ps">No se pudo mostrar Top global: ${esc(error.message)}</p>`;
+      console.error("Top global/Chile:", error);
+      root.innerHTML = `<p class="ps">No se pudo mostrar la vista: ${esc(error.message)}</p>`;
     }
   };
 
   root.addEventListener("click", e => {
+    const G = currentState();
     const gt = e.target.closest("[data-gt]");
     if (gt) { G.tab = gt.dataset.gt; render(); return; }
     const gs = e.target.closest("[data-gs]");
