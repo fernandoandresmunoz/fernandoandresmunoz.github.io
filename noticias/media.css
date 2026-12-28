@@ -32,7 +32,11 @@
 .tm-ban-t{font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--tm-mut)}
 .tm-ban.a .tm-ban-t{color:var(--tm-amber)}.tm-ban.g .tm-ban-t{color:var(--tm-green)}
 .tm-ban-h b{font-weight:700}
-.tm-bar{margin:16px 0}
+.tm-bar{margin:16px 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.tm-cust{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tm-sel{min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--tm-border);background:var(--tm-card);color:var(--tm-txt);font:600 12px Inter,system-ui,sans-serif;cursor:pointer;outline:none}
+.tm-sel:focus,.tm-sel:hover{border-color:var(--tm-amber)}
+.tm-sel option{background:var(--tm-card);color:var(--tm-txt)}
 
 /* Cajas */
 .tm-box{background:var(--tm-card);border:1px solid var(--tm-border);border-radius:14px;padding:16px 18px;margin-bottom:16px}

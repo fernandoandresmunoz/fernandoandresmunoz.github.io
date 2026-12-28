@@ -13,7 +13,7 @@
 
   // ---- Reglas editables --------------------------------------------------------------------
   // Medios que no son prensa (aparecen en el generador pero no tienen titulares)
-  const EXCLUDE = new Set([83, 62]);
+  const EXCLUDE = new Set([83, 62, 112]);
   // País de cada medio, por domain_id
   const META = {
     82: { c: "Chile", f: "🇨🇱" }, 107: { c: "Chile", f: "🇨🇱" },
@@ -55,30 +55,57 @@
   const isMedia = () => state.view === "media";
   const isDaily = () => M.tab === "daily";
   const isWeekly = () => M.tab === "weekly";
+  const isCustom = () => M.tab === "custom";
+  const activeMode = () => isDaily() ? "daily" : (isWeekly() || (isCustom() && M.customKind === "week")) ? "weekly" : "monthly";
 
-  const M = { tab: "weekly", alias: true, noise: true, seasonal: false, pct: false, promoted: true, chart: "mentions", pin: null, hover: null };
+  const M = { tab: "weekly", customKind: "week", customWeek: null, customMonth: null, alias: true, noise: true, seasonal: false, pct: false, promoted: true, chart: "mentions", pin: null, hover: null };
   let names = new Map();
 
-  // Día (últimas 24h), semana o mes más reciente de un medio, aunque esté en curso
+  function availablePeriods() {
+    const activeSrcs = sources.filter(s => !EXCLUDE.has(Number(s.domain_id)));
+    const wMap = new Map(), mMap = new Map();
+    activeSrcs.forEach(s => {
+      (s.weeks || []).forEach(w => { if (w.week_start && !wMap.has(w.week_start)) wMap.set(w.week_start, w); });
+      (s.months || []).forEach(m => { if (m.month && !mMap.has(m.month)) mMap.set(m.month, m); });
+    });
+    const weeksList = [...wMap.values()].sort((a, b) => b.week_start.localeCompare(a.week_start));
+    const monthsList = [...mMap.values()].sort((a, b) => b.month.localeCompare(a.month));
+    return { weeksList, monthsList };
+  }
+
+  // Día (últimas 24h), semana o mes seleccionado (o más reciente) de un medio
   function pick(src) {
-    if (isDaily()) {
+    const mode = activeMode();
+    if (mode === "daily") {
       if (src.rolling_24h && ((src.rolling_24h.ranking_entidades || []).length || src.rolling_24h.count)) return src.rolling_24h;
       const d = src.days || [];
       return d.length ? d[d.length - 1] : null;
     }
-    const list = (isWeekly() ? src.weeks : src.months) || [];
+    if (isCustom()) {
+      if (M.customKind === "week") {
+        const list = src.weeks || [];
+        return (M.customWeek && list.find(w => w.week_start === M.customWeek)) || (list.length ? list[list.length - 1] : null);
+      }
+      const list = src.months || [];
+      return (M.customMonth && list.find(m => m.month === M.customMonth)) || (list.length ? list[list.length - 1] : null);
+    }
+    const list = (mode === "weekly" ? src.weeks : src.months) || [];
     return list.length ? list[list.length - 1] : null;
   }
-  const partialOf = p => (isDaily() ? false : isWeekly() ? !p.complete : p.month === dayKey(now).slice(0, 7));
+  const partialOf = p => {
+    const mode = activeMode();
+    return mode === "daily" ? false : mode === "weekly" ? !p.complete : p.month === dayKey(now).slice(0, 7);
+  };
   const labelOf = p => {
-    if (isDaily()) {
+    const mode = activeMode();
+    if (mode === "daily") {
       if (p.from && p.to) {
         const a = p.from.slice(0, 10), b = p.to.slice(0, 10);
         return a === b ? dateLabel(parseDay(b)) : `${dateLabel(parseDay(a))} – ${dateLabel(parseDay(b))}`;
       }
       return p.date ? dateLabel(parseDay(p.date)) : "Últimas 24h";
     }
-    return isWeekly() ? weekRangeLabel(p) : monthLabel(p.month);
+    return mode === "weekly" ? weekRangeLabel(p) : monthLabel(p.month);
   };
 
   function collect() {
@@ -167,7 +194,8 @@
     const body = has
       ? c.rows.map(r => rowHtml(r, { max, common })).join("") + Array.from({ length: SHOW - c.rows.length }, () => `<div class="tm-row empty"><span class="tm-rk">·</span><span class="tm-nm">—</span></div>`).join("")
       : `<div class="tm-row empty"><span class="tm-nm">Sin entidades</span></div>`;
-    const where = isDaily() ? "diaria" : isWeekly() ? "semanal" : "mensual";
+    const mode = activeMode();
+    const where = mode === "daily" ? "diaria" : mode === "weekly" ? "semanal" : "mensual";
     return `<article class="tm-card"><div class="tm-ch"><div class="tm-cn"><h3>${esc(c.name)}</h3><small>${esc(sub)}${M.promoted && prom ? ` <em>↑${prom}</em>` : ""}</small></div>` +
       `<div class="tm-cr">${c.meta.c ? `<span class="tm-flag">${c.meta.f} ${esc(c.meta.c)}</span>` : ""}` +
       `<button type="button" class="tm-go" data-go="${c.id}" title="Abrir la comparativa ${where} de ${esc(c.name)}" aria-label="Abrir la comparativa ${where} de ${esc(c.name)}">↗</button></div></div>` +
@@ -176,7 +204,11 @@
 
   function render() {
     if (!sources.length) { root.innerHTML = `<p class="ps">Cargando medios…</p>`; return; }
-    const d = isDaily(), w = isWeekly(), unit = d ? "día" : w ? "semana" : "mes";
+    const { weeksList, monthsList } = availablePeriods();
+    if (!M.customWeek || !weeksList.some(x => x.week_start === M.customWeek)) M.customWeek = weeksList[0] ? weeksList[0].week_start : null;
+    if (!M.customMonth || !monthsList.some(x => x.month === M.customMonth)) M.customMonth = monthsList[0] ? monthsList[0].month : null;
+    const mode = activeMode(), d = mode === "daily", w = mode === "weekly", c = isCustom();
+    const unit = d ? "día" : w ? "semana" : "mes";
     const { cards, info } = pipeline(collect());
     const live = cards.filter(c => c.rows.length), n = live.length;
     const stats = regionalStats(cards);
@@ -230,12 +262,25 @@
 
     root.innerHTML =
       `<div class="tm-top"><div class="tm-top-l">` +
-      `<div class="tm-pills"><span class="tm-pill r"><i class="tm-pulse"></i>${d ? "Últimas 24 horas" : (w ? "Semana" : "Mes") + " más reciente"}${range ? " · " + esc(range) : ""}${anyPartial ? " · en curso" : ""}</span>` +
+      `<div class="tm-pills"><span class="tm-pill r"><i class="tm-pulse"></i>${d ? "Últimas 24 horas" : (w ? "Semana" : "Mes") + (c ? " seleccionada" : " más reciente")}${range ? " · " + esc(range) : ""}${anyPartial ? " · en curso" : ""}</span>` +
       `<span class="tm-pill g">Buffer: ${info.buffer || 0} → top ${SHOW}</span><span class="tm-st">${n} medios activos · ${fmt(headlines)} titulares</span></div>` +
       `<h2 class="tm-h">Monitor regional de medios${codes ? `<span class="tm-cty">${esc(codes)}</span>` : ""}</h2>` +
       `<p class="tm-p">Usa todas las entidades que la API devuelve por medio: fusiona alias, descarta el ruido y <b>promueve</b> los puestos #${SHOW + 1} en adelante para mantener siempre ${SHOW} filas.</p></div>` +
       `<div class="tm-ban ${ban.cls}"><span class="tm-ban-i">${ban.ic}</span><div><div class="tm-ban-t">${ban.t}</div><div class="tm-ban-h">${ban.h}</div></div></div></div>` +
-      `<div class="tm-bar"><div class="seg" role="group" aria-label="Periodo"><button type="button" data-mt="daily" class="${d ? "on" : ""}">Último día</button><button type="button" data-mt="weekly" class="${w ? "on" : ""}">Última semana</button><button type="button" data-mt="monthly" class="${!d && !w ? "on" : ""}">Último mes</button></div></div>` +
+      `<div class="tm-bar"><div class="seg" role="group" aria-label="Periodo">` +
+      `<button type="button" data-mt="daily" class="${M.tab === "daily" ? "on" : ""}">Último día</button>` +
+      `<button type="button" data-mt="weekly" class="${M.tab === "weekly" ? "on" : ""}">Última semana</button>` +
+      `<button type="button" data-mt="monthly" class="${M.tab === "monthly" ? "on" : ""}">Último mes</button>` +
+      `<button type="button" data-mt="custom" class="${c ? "on" : ""}">Elegir período</button></div>` +
+      (c ? `<div class="tm-cust"><div class="seg" role="group" aria-label="Tipo de período">` +
+        `<button type="button" data-ck="week" class="${M.customKind === "week" ? "on" : ""}">Semana</button>` +
+        `<button type="button" data-ck="month" class="${M.customKind === "month" ? "on" : ""}">Mes</button></div>` +
+        `<select class="tm-sel" data-cp aria-label="Seleccionar ${M.customKind === "week" ? "semana" : "mes"}">` +
+        (M.customKind === "week"
+          ? weeksList.map(wk => `<option value="${esc(wk.week_start)}"${wk.week_start === M.customWeek ? " selected" : ""}>${esc(weekRangeLabel(wk))}${!wk.complete ? " (parcial)" : ""}</option>`).join("")
+          : monthsList.map(mo => `<option value="${esc(mo.month)}"${mo.month === M.customMonth ? " selected" : ""}>${esc(monthLabel(mo.month))}${mo.month === dayKey(now).slice(0, 7) ? " (en curso)" : ""}</option>`).join("")) +
+        `</select></div>` : "") +
+      `</div>` +
       `<section class="tm-box"><div class="tm-boxh"><span class="tm-up">Controles del pipeline</span><span class="tm-pill g tm-prom">↑ ${info.promoted} promovidas desde #${SHOW + 1}+</span>` +
       `<button type="button" class="tm-reset" data-reset hidden>✕ Limpiar filtro cruzado (<span data-reset-l></span>)</button></div>` +
       `<div class="tm-tgs">${toggle("alias", "Consolidar alias", M.alias, "g", M.alias ? "ON" : "OFF")}${toggle("noise", "Ocultar ruido", M.noise, "r", M.noise ? "ON" : "OFF")}` +
@@ -273,9 +318,10 @@
     const sel = $("f-src");
     sel.value = String(id);
     sel.dispatchEvent(new Event("change"));
-    const btn = $("view-seg").querySelector(`[data-view="${M.tab}"]`);
+    const mode = activeMode();
+    const btn = $("view-seg").querySelector(`[data-view="${mode}"]`);
     if (btn && !btn.disabled) btn.click();
-    if (isDaily()) {
+    if (mode === "daily") {
       const rBtn = $("range-controls") && $("range-controls").querySelector('[data-r="hoy"]');
       if (rBtn) rBtn.click();
     }
@@ -313,6 +359,8 @@
   root.addEventListener("click", e => {
     const tab = e.target.closest("[data-mt]");
     if (tab) { M.tab = tab.dataset.mt; render(); return; }
+    const ck = e.target.closest("[data-ck]");
+    if (ck) { M.customKind = ck.dataset.ck; render(); return; }
     const tg = e.target.closest("[data-tg]");
     if (tg && TOGGLES[tg.dataset.tg]) { M[TOGGLES[tg.dataset.tg]] = !M[TOGGLES[tg.dataset.tg]]; render(); return; }
     const cm = e.target.closest("[data-cm]");
@@ -322,6 +370,13 @@
     if (go) { openSource(go.dataset.go); return; }
     const row = e.target.closest("[data-k]");
     if (row) { M.pin = M.pin === row.dataset.k ? null : row.dataset.k; applyHl(); }
+  });
+  root.addEventListener("change", e => {
+    const cp = e.target.closest("[data-cp]");
+    if (!cp) return;
+    if (M.customKind === "week") M.customWeek = cp.value;
+    else M.customMonth = cp.value;
+    render();
   });
   const over = e => { const el = e.target.closest("[data-k]"); M.hover = el ? el.dataset.k : null; applyHl(); };
   const out = e => { const to = e.relatedTarget; if (!to || !to.closest || !to.closest("[data-k]")) { M.hover = null; applyHl(); } };
