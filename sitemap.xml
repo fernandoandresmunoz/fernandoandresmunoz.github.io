@@ -1,36 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://fernandoandresmunoz.github.io/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://fernandoandresmunoz.github.io/paris</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://fernandoandresmunoz.github.io/cic</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://fernandoandresmunoz.github.io/falabella</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://fernandoandresmunoz.github.io/wei</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://fernandoandresmunoz.github.io/labarra</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
@@ -38,30 +8,6 @@
   </url>
   <url>
     <loc>https://fernandoandresmunoz.github.io/andina</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://fernandoandresmunoz.github.io/jumbo</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://fernandoandresmunoz.github.io/unimarc</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://fernandoandresmunoz.github.io/abc</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://fernandoandresmunoz.github.io/economicos</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -98,24 +44,6 @@
   </url>
   <url>
     <loc>https://fernandoandresmunoz.github.io/solotodo</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://fernandoandresmunoz.github.io/knasta</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://fernandoandresmunoz.github.io/falabella-all</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://fernandoandresmunoz.github.io/celulares</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -48703,6 +48631,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/4722214-schweppes-ginger-ale-6-x-15-lt/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://fernandoandresmunoz.github.io/producto/4722215-johnnie-walker-18-anos-750-ml/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
@@ -48745,6 +48679,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/4722230-schweppes-tonica-regular-6-x-15-lt/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://fernandoandresmunoz.github.io/producto/4722231-johnnie-walker-gold-label-reserve-750-ml/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
@@ -48752,6 +48692,12 @@
   </url>
   <url>
     <loc>https://fernandoandresmunoz.github.io/producto/4722236-refill-sprite-retornable-125-lt-no-incluye-envases/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/4722242-schweppes-ginger-ale-zero-azucar-6-x-30-lt/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
