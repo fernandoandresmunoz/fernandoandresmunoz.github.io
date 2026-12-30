@@ -7,12 +7,6 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://fernandoandresmunoz.github.io/paris</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://fernandoandresmunoz.github.io/cic</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
@@ -31,6 +25,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://fernandoandresmunoz.github.io/labarra</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://fernandoandresmunoz.github.io/andina</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
@@ -43,25 +43,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://fernandoandresmunoz.github.io/unimarc</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://fernandoandresmunoz.github.io/abc</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://fernandoandresmunoz.github.io/economicos</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://fernandoandresmunoz.github.io/automoviles</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -18013,6 +17995,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/2413223-pack-ramazzotti-700c-2-espumante-misiones-de-rengo-brut-750cc/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://fernandoandresmunoz.github.io/producto/2413224-espumante-vinamar-brut-750cc/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
@@ -20809,6 +20797,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/2585293-sellador-de-puerta-aislante-para-puerta-doble-borde-espuma-gris/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://fernandoandresmunoz.github.io/producto/2585372-malla-mosaico-30x30-cm/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
@@ -20833,7 +20827,19 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/2585689-piso-spc-vinilico-42mm-roble-beige-caja-293-mt2/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://fernandoandresmunoz.github.io/producto/2585839-ceramica-51x115-cm-manhattan-cinza-176-m2/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/2586216-set-molduras-pp-8-piezas-precortadas/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -42103,6 +42109,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/4360446-toshiba-dynabook-satellite-pro-c50-k-psy29u-4ut002/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://fernandoandresmunoz.github.io/producto/4360447-lenovo-thinkpad-t14s-2-en-1-gen-1-intel-21r3004gcl/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
@@ -42440,6 +42452,12 @@
   </url>
   <url>
     <loc>https://fernandoandresmunoz.github.io/producto/4360828-lenovo-thinkpad-t14-gen-2-20w1sbwj00/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/4360837-lenovo-thinkpad-p1-gen-9-21ufcto1wwcl2/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -43261,6 +43279,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/4423271-hp-zbook-x-g2i-dp5m5lt/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://fernandoandresmunoz.github.io/producto/4423692-volvoxc60t5limited20turbo/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
@@ -44011,6 +44035,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/4474397-set-2-canister-galletas-112x112x28-cm-acero-inoxidable-contenedores-na/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://fernandoandresmunoz.github.io/producto/4475667-por-favor-no-abrir-este-libro-jamas/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
@@ -44150,6 +44180,12 @@
   </url>
   <url>
     <loc>https://fernandoandresmunoz.github.io/producto/4484004-hp-zbook-8-g2i-ds3x2at/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/4484007-hp-zbook-x-g2i-dk9v8lt/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -46658,6 +46694,12 @@
   </url>
   <url>
     <loc>https://fernandoandresmunoz.github.io/producto/4643770-acer-nitro-v15-nitro-v-15-anv15-a31-r88h-2-nhu3nal00a2/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/4643778-lenovo-ideapad-s145-14api-81uv00bhcl/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -49615,6 +49657,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/4730853-dell-latitude-3410-v527t/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://fernandoandresmunoz.github.io/producto/4730858-el-libro-de-enoc/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
@@ -51367,6 +51415,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/4732547-pc-factory-impresora-3d-multifilamento-p1s-combo/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://fernandoandresmunoz.github.io/producto/4732552-paris-amazon-kindle-colorsoft-7-16gb-waterproof-negro/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
@@ -51578,6 +51632,12 @@
   </url>
   <url>
     <loc>https://fernandoandresmunoz.github.io/producto/4732876-paris-notebook-hp-elitebook-845-g8-ryzen-5-ssd-512gb-16gb-14fhd-win-11/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/4732877-paris-smartphone-g67-5g-256gb-678-gris-liberado/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -53005,6 +53065,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/4765093-mercado-libre-estuche-para-laptop-funda-protectora-portatil-16-in-colo/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://fernandoandresmunoz.github.io/producto/4765107-lider-supermercado-parlante-rnc7-lg/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
@@ -54049,6 +54115,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/5030728-paris-soundbar-q-series-hw-q990h-1114ch-subwoofer-y-parlantes-traseros/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://fernandoandresmunoz.github.io/producto/5030732-falabella-parlante-inteligente-era-100-sl-negro/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
@@ -54313,6 +54385,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/5031518-falabella-65-oled-s85h-4k-vision-ai-smart-tv-2026/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://fernandoandresmunoz.github.io/producto/5031522-abc-celular-infinix-note-50x-5g-5g-256-667-morado/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
@@ -54452,6 +54530,18 @@
   </url>
   <url>
     <loc>https://fernandoandresmunoz.github.io/producto/5031898-falabella-galaxy-smart-tag-2-negro/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/5031910-mercado-libre-home-theaters-soundbar-subwoofer-bluetooth-color-negro/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/5031918-falabella-galaxy-z-fold-7-256gb-negro/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -54931,6 +55021,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/5046574-lider-electrohogar-smart-tv-qled-50-pulgadas-4k-uhd-hdr-vidaa-kumara-k/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://fernandoandresmunoz.github.io/producto/5046586-hp-omen-hyperx-15-gb0005la-e1vb8la/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
@@ -55382,6 +55478,18 @@
   </url>
   <url>
     <loc>https://fernandoandresmunoz.github.io/producto/5067760-easy-parlante-bluetooth-jbl-grip-blanco/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/5067774-paris-audifonos-sonoflow-mini-wireless-pink/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/5067790-paris-audifonos-sonoflow-mini-wireless-white/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -56365,6 +56473,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/5093458-mercado-libre-celular-oppo-reno14-f-5g-verde-audifonos-enco-buds3-pro/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://fernandoandresmunoz.github.io/producto/5093466-mercado-libre-monitor-portatil-arzopa-ultrafino-de-173-pulgadas-1080p/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
@@ -56624,6 +56738,12 @@
   </url>
   <url>
     <loc>https://fernandoandresmunoz.github.io/producto/5101073-lider-electrohogar-smartwatch-google-pixel-watch-5-45mm-wifi-negro-mat/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/5101082-mercado-libre-smartwatch-hoco-y32-display-de-175-con-correa-de-silicon/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -56936,6 +57056,12 @@
   </url>
   <url>
     <loc>https://fernandoandresmunoz.github.io/producto/5109571-mercado-libre-amazon-kindle-11a-generacion-2024-e-reader-pantalla-6-pu/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/5109574-lider-electrohogar-smartphone-vivo-y05-4gb-ram-128gb-liberado-azul/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -57295,6 +57421,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/5116427-mercado-libre-galaxy-tab-s12-256-gb-gray-s-pen/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://fernandoandresmunoz.github.io/producto/5116444-lider-electrohogar-audifonos-beats-powerbeats-pro-2-true-wireless-anc/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
@@ -57566,6 +57698,12 @@
   </url>
   <url>
     <loc>https://fernandoandresmunoz.github.io/producto/5119249-hp-omnibook-5-flip-14-fp0074la-d2kh5la/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/5119250-hp-zbook-x-g2i-e77dwlt/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -58903,6 +59041,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/5155168-mercado-libre-filamento-negro-3d-pla-1kg-175mm-safe-and-sound-gris/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://fernandoandresmunoz.github.io/producto/5155181-mercado-libre-smartwatch-reloj-inteligente-bluetooth-hoco-y30-smart-ne/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
@@ -59060,6 +59204,12 @@
   </url>
   <url>
     <loc>https://fernandoandresmunoz.github.io/producto/5156559-lampara-proyector-astronauta-sentado-galaxia-nebulosa-estrellas-con-co/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/5157746-easy-monitor-gamer-27-x-micro-x27f-k01aq-qhd-180hz-1ms/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -59420,6 +59570,12 @@
   </url>
   <url>
     <loc>https://fernandoandresmunoz.github.io/producto/5174484-lider-electrohogar-smartwatch-venu-x1-moss-garmin/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/5174513-lider-electrohogar-gafas-inteligentes-ai-meta-hstn-negras-para-hombres/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -60679,6 +60835,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/5244753-agenda-mafalda-perpetua-friends-blanco/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://fernandoandresmunoz.github.io/producto/5245017-peugeotlandtrekhdi4x419cc/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
@@ -60818,6 +60980,12 @@
   </url>
   <url>
     <loc>https://fernandoandresmunoz.github.io/producto/5263182-abc-audifonos-bluetooth-in-ear-aiwa-awgsport-negro/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/5263216-falabella-audifono-true-wireless-liberty-5-soundcore-blanco/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -61237,6 +61405,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/5300927-falabella-band-10-negro/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://fernandoandresmunoz.github.io/producto/5300966-falabella-audifonos-tws-wave-flex-2-rosado/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
@@ -61561,6 +61735,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/5354318-lider-electrohogar-tableta-jeazans-101-pulgadas-android-16-24-gb64-gb/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://fernandoandresmunoz.github.io/producto/5354388-lenovo-ideapad-slim-3-15irh10-83k1x01dr1/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
@@ -61585,6 +61765,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/5362503-lider-electrohogar-tableta-samsung-galaxy-tab-active-3-80-lte-sm-t575/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://fernandoandresmunoz.github.io/producto/5362527-paris-parlante-inal-mbrico-jbl-boombox-4-bt-squad/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
@@ -61592,6 +61778,12 @@
   </url>
   <url>
     <loc>https://fernandoandresmunoz.github.io/producto/5362539-mercado-libre-parlante-bluetooth-wifi-sonos-era-100-speaker-negro/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/5362543-falabella-celular-kingkong-x-5g-dual-sim-256-gb-rom-16-gb-ram-android/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -61688,6 +61880,12 @@
   </url>
   <url>
     <loc>https://fernandoandresmunoz.github.io/producto/5376309-paris-audifonos-gamer-logitech-g335-negro/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/5376329-lider-electrohogar-portatil-asus-vivobook-14-i3-4-gb-ram-128-gb-ssd-bl/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -61790,6 +61988,12 @@
   </url>
   <url>
     <loc>https://fernandoandresmunoz.github.io/producto/5386405-falabella-cellphone-iphone-15-pro-max-5g-8-256gb-512gb-reacondicionado/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/5386463-mercado-libre-monitor-gamer-portatil-uperfect-156-oled-4k-500nits-bols/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -62083,6 +62287,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/5394022-lider-electrohogar-skullcandy-jib-true-2-auriculares-intrauditivos-ina/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://fernandoandresmunoz.github.io/producto/5394041-lider-electrohogar-camara-digital-platstudy-56-mp-fhd-1080p-zoom-16x-p/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
@@ -62299,6 +62509,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/5401081-falabella-instax-mini-liplay-hybrid-instant-camera-sand-beige/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://fernandoandresmunoz.github.io/producto/5402070-docking-station-portatil-md120u4-usb-4-dual-4k/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
@@ -62329,6 +62545,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/5420304-mercado-libre-smartphone-samsung-galaxy-z-fold8-256gb-grafito/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://fernandoandresmunoz.github.io/producto/5420352-pc-factory-macbook-air-15-apple-m5-10-core-gpu-153-liquid-retina-16gb/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
@@ -62336,6 +62558,12 @@
   </url>
   <url>
     <loc>https://fernandoandresmunoz.github.io/producto/5421139-monitor-gamer-curvo-asus-tuf-gaming-vg34wq5a-34-va-200-hz-displa/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/5423689-mercado-libre-smartwatch-hoco-y107-para-ninos-con-gps-camara-y-llamada/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
@@ -62360,6 +62588,18 @@
   </url>
   <url>
     <loc>https://fernandoandresmunoz.github.io/producto/5443424-asus-vivobook-s14-s5408qab-tm430w-90nb19b3-m00z70/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/5448912-mercado-libre-notebook-hp-200-g2ri-core-304-16in-8gb-512gb-freedos/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fernandoandresmunoz.github.io/producto/5455238-mercado-libre-consola-portatil-asus-rog-ally-7-integracian-xbox/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
