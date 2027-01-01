@@ -833,7 +833,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 48px;colo
   <nav class="pager" id="pager"></nav>
 </main>
 
-<footer class="wrap">© Páginas &amp; Precios · Monitoreo automático de ofertas en Chile. Los precios y disponibilidad son responsabilidad de cada tienda.</footer>
+<footer class="wrap">© Páginas &amp; Precios · Monitoreo automático de ofertas en Chile. Los precios y disponibilidad son responsabilidad de cada tienda. · <span class="build-ver">Build v__BUILD_VER__</span></footer>
 
 <script>
 window.PAGE_DEFAULT_TAB = "__DEFAULT_TAB_ID__";
@@ -1201,6 +1201,12 @@ def render_html_page(tab_info, json_ld_obj, default_tab_id):
     canonical = f'<link rel="canonical" href="{SITE_URL}{path}">' if SITE_URL else ""
     html = html.replace("__CANONICAL_TAG__", canonical)
     html = html.replace("__DEFAULT_TAB_ID__", default_tab_id)
+    v_path = os.path.join(DIR_BASE, "version.txt")
+    build_ver = "0.0.1"
+    if os.path.exists(v_path):
+        with open(v_path, "r", encoding="utf-8") as vf:
+            build_ver = vf.read().strip() or "0.0.1"
+    html = html.replace("__BUILD_VER__", build_ver)
     return html
 
 

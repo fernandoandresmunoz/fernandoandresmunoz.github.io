@@ -9,6 +9,12 @@
   const SHOW = 8;
   const EXCLUDE = new Set([83, 62, 112]);
   const CHILE_IDS = new Set([82, 107, 139]); // Emol, Radio Bío-Bío, Diario Financiero
+  const META = {
+    82: { c: "Chile", f: "🇨🇱" }, 107: { c: "Chile", f: "🇨🇱" }, 139: { c: "Chile", f: "🇨🇱" },
+    108: { c: "Argentina", f: "🇦🇷" }, 130: { c: "Argentina", f: "🇦🇷" },
+    132: { c: "Paraguay", f: "🇵🇾" }, 133: { c: "Paraguay", f: "🇵🇾" },
+    134: { c: "Perú", f: "🇵🇪" }, 135: { c: "Perú", f: "🇵🇪" }
+  };
   const ALIASES = {
     eeuu: "EE.UU", estadosunidos: "EE.UU", anglo: "Anglo American", milei: "Javier Milei",
     bocajuniors: "Boca", riverplate: "River", pena: "Santiago Peña", ueno: "Ueno Bank",
@@ -47,11 +53,39 @@
   };
 
   const STATES = {
-    global: { tab: "monthly", sub: "rankings", metric: "presence", alias: true, noise: true, pin: null },
-    chile: { tab: "monthly", sub: "rankings", metric: "presence", alias: true, noise: true, pin: null },
+    global: { tab: "monthly", sub: "rankings", metric: "presence", gauss: "unified", alias: true, noise: true, pin: null, hover: null, hoverPeriod: null },
+    chile: { tab: "monthly", sub: "rankings", metric: "presence", gauss: "unified", alias: true, noise: true, pin: null, hover: null, hoverPeriod: null },
   };
   const currentState = () => STATES[state.view] || STATES.global;
   const currentCfg = () => VIEWS[state.view] || VIEWS.global;
+  const artCache = new WeakMap();
+  let lastGauss = null;
+  let lastViewData = null;
+
+  function articleIndex(src) {
+    let idx = artCache.get(src);
+    if (idx) return idx;
+    idx = new Map();
+    const add = a => { if (a && a.id != null && !idx.has(String(a.id))) idx.set(String(a.id), a); };
+    (src.days || []).forEach(d => (d.articles || []).forEach(add));
+    [src.rolling_24h, src.previous_24h].forEach(w => ((w && w.articles) || []).forEach(add));
+    artCache.set(src, idx);
+    return idx;
+  }
+
+  function entitySentiment(bySrc) {
+    let sum = 0, n = 0;
+    bySrc.forEach((ids, src) => {
+      const idx = articleIndex(src);
+      ids.forEach(id => {
+        const a = idx.get(id);
+        if (!a || a.score_sentimiento == null) return;
+        const sc = Number(a.score_sentimiento);
+        if (Number.isFinite(sc)) { sum += sc; n++; }
+      });
+    });
+    return n ? { avg: Math.round(sum / n), sum, n } : null;
+  }
 
   const key = s => String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim()
     .replace(/^(la|el|los|las|papa)\s+/, "").replace(/[^a-z0-9]+/g, "");
@@ -97,12 +131,15 @@
           const ek = G.alias ? key(shown) : raw.toLowerCase();
           let ent = bucket.entities.get(ek);
           if (!ent) {
-            ent = { key: ek, name: shown, variants: new Map(), count: 0, mediaSet: new Set(), merged: false };
+            ent = { key: ek, name: shown, variants: new Map(), count: 0, mediaSet: new Set(), bySrc: new Map(), merged: false };
             bucket.entities.set(ek, ent);
           }
           const ap = num(it.apariciones);
           ent.count += ap;
           ent.mediaSet.add(src.domain_id);
+          let idSet = ent.bySrc.get(src);
+          if (!idSet) { idSet = new Set(); ent.bySrc.set(src, idSet); }
+          (it.noticias_ids || []).forEach(id => idSet.add(String(id)));
           ent.variants.set(raw, (ent.variants.get(raw) || 0) + ap);
           if (G.alias && (ent.variants.size > 1 || (alias && alias !== raw))) ent.merged = true;
           if (!alias && ent.variants.size > 1) {
@@ -120,6 +157,10 @@
         .sort((a, c) => c.count - a.count || c.mediaSet.size - a.mediaSet.size)
         .slice(0, SHOW);
       b.top8.forEach(ent => {
+        const sent = entitySentiment(ent.bySrc);
+        ent.sentAvg = sent ? sent.avg : null;
+        ent.sentSum = sent ? sent.sum : 0;
+        ent.sentN = sent ? sent.n : 0;
         let cs = cardStats.get(ent.key);
         if (!cs) {
           cs = { key: ent.key, name: ent.name, total: 0, periodsCount: 0, merged: false };
@@ -175,17 +216,17 @@
 
     return `<section class="panel" style="margin-bottom:16px">` +
       `<div class="ph">` +
-        `<div>` +
-          `<div class="pt">${esc(title)}</div>` +
-          `<div class="ps">${esc(subtitle)}</div>` +
-        `</div>` +
-        `<span class="tm-pill a">${esc(badge)}</span>` +
+      `<div>` +
+      `<div class="pt">${esc(title)}</div>` +
+      `<div class="ps">${esc(subtitle)}</div>` +
+      `</div>` +
+      `<span class="tm-pill a">${esc(badge)}</span>` +
       `</div>` +
       `<div class="chart-box" id="${id}-box" data-unit="${esc(unitLabel)}">` +
-        `<svg id="${id}-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${svg}</svg>` +
-        `<div class="ctip" id="${id}-tip"></div>` +
+      `<svg id="${id}-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${svg}</svg>` +
+      `<div class="ctip" id="${id}-tip"></div>` +
       `</div>` +
-    `</section>`;
+      `</section>`;
   }
 
   function bindLineTooltip(id, periods, values, isWeekly, unitLabel) {
@@ -219,8 +260,113 @@
     };
   }
 
+  function buildGauss(periods, isWeekly) {
+    const pts = [];
+    const G = currentState();
+    if (G.gauss === "unified") {
+      const map = new Map();
+      periods.forEach(b => b.top8.forEach(ent => {
+        if (ent.sentAvg == null || !ent.sentN) return;
+        let g = map.get(ent.key);
+        if (!g) { g = { key: ent.key, name: ent.name, sum: 0, n: 0 }; map.set(ent.key, g); }
+        g.sum += ent.sentSum;
+        g.n += ent.sentN;
+      }));
+      map.forEach(g => {
+        pts.push({ key: g.key, pkey: null, label: g.name, val: g.sum / g.n, n: g.n });
+      });
+    } else {
+      periods.forEach(b => {
+        const pLbl = isWeekly ? weekRangeLabel(b.period) : monthLabel(b.key);
+        b.top8.forEach(ent => {
+          if (ent.sentAvg == null || !ent.sentN) return;
+          pts.push({ key: ent.key, pkey: b.key, label: `${ent.name} · ${pLbl}`, val: ent.sentSum / ent.sentN, n: ent.sentN });
+        });
+      });
+    }
+    if (pts.length < 2) return { pts, mean: 0, std: 0 };
+    const mean = pts.reduce((a, p) => a + p.val, 0) / pts.length;
+    const variance = pts.reduce((a, p) => a + (p.val - mean) ** 2, 0) / pts.length;
+    const std = Math.max(1, Math.sqrt(variance));
+    const W = 780, PL = 34, PR = 34, PT = 34, PB = 26, cw = W - PL - PR, ch = 190 - PT - PB;
+    const zToX = z => PL + ((Math.max(-3.15, Math.min(3.15, z)) + 3.2) / 6.4) * cw;
+    const zToY = z => PT + ch - Math.exp(-0.5 * z * z) * ch;
+    pts.forEach(p => {
+      p.z = (p.val - mean) / std;
+      p.x = zToX(p.z);
+      p.y = zToY(p.z);
+      p.color = p.val <= -25 ? "var(--tm-red)" : p.val >= 25 ? "var(--tm-green)" : "var(--tm-amber)";
+    });
+    return { pts, mean, std, W, PL, PR, PT, PB, cw, ch, zToX, zToY };
+  }
+
+  function gaussHtml(g, isWeekly) {
+    const G = currentState(), isU = G.gauss === "unified";
+    const hdr = `<div class="tm-boxh"><div>` +
+      `<div class="tm-pills"><span class="tm-pill a">Distribución normal</span>` +
+      (g.pts.length >= 2 ? `<span class="tm-pill">μ = ${g.mean > 0 ? "+" : g.mean < 0 ? "−" : ""}${Math.abs(Math.round(g.mean))}% · σ = ${Math.round(g.std)}%</span>` : "") +
+      `</div><h2 class="tm-h2">Curva Gauss de sentimiento</h2>` +
+      `<p class="tm-p">Pasa el mouse sobre cualquier entidad para ubicarla en la campana normal y ver su estado de ánimo.</p></div>` +
+      `<div class="tm-sw">` +
+      `<button type="button" data-ggauss="unified" class="${isU ? "on" : ""}">Unificada (por entidad)</button>` +
+      `<button type="button" data-ggauss="byperiod" class="${!isU ? "on" : ""}">Por ${isWeekly ? "semana" : "mes"} (${g.pts.length})</button>` +
+      `</div></div>`;
+
+    if (g.pts.length < 2) {
+      return `<section class="tm-box">${hdr}<p class="tm-gauss-empty">No hay suficientes entidades con sentimiento calculado en este período para graficar la campana.</p></section>`;
+    }
+
+    const { W, PT, ch, zToX, zToY, pts } = g;
+    const baseY = PT + ch;
+    const curvePts = [];
+    for (let z = -3.2; z <= 3.201; z += 0.08) {
+      curvePts.push(`${zToX(z).toFixed(1)},${zToY(z).toFixed(1)}`);
+    }
+    const ticks = [-3, -2, -1, 0, 1, 2, 3].map(z => {
+      const x = zToX(z).toFixed(1);
+      const lbl = z === 0 ? "μ" : (z > 0 ? `+${z}σ` : `${z}σ`);
+      return `<line x1="${x}" y1="${PT - 6}" x2="${x}" y2="${baseY}" stroke="var(--tm-border)" stroke-width="1" stroke-dasharray="3 4"/>` +
+        `<text x="${x}" y="${baseY + 18}" text-anchor="middle" fill="var(--tm-mut)" font-size="10" font-family="JetBrains Mono, monospace">${lbl}</text>`;
+    }).join("");
+
+    const dots = pts.map(p =>
+      `<circle class="tm-gp" data-gk="${esc(p.key)}"${p.pkey ? ` data-gpkey="${esc(p.pkey)}"` : ""} cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="${p.color}" opacity="0.82" stroke="var(--tm-bg)" stroke-width="1.2">` +
+      `<title>${esc(p.label)}: ${p.val > 0 ? "+" : p.val < 0 ? "−" : ""}${Math.abs(Math.round(p.val))}% (${p.z >= 0 ? "+" : "−"}${Math.abs(p.z).toFixed(2)}σ)</title></circle>`
+    ).join("");
+
+    const areaPts = `${zToX(-3.2).toFixed(1)},${baseY} ${curvePts.join(" ")} ${zToX(3.2).toFixed(1)},${baseY}`;
+    const svg = `<svg class="tm-gauss-svg" viewBox="0 0 ${W} 190" preserveAspectRatio="none">` +
+      `<defs><linearGradient id="tm-ggrad2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0.02"/></linearGradient></defs>` +
+      `${ticks}` +
+      `<line x1="${zToX(-3.2).toFixed(1)}" y1="${baseY}" x2="${zToX(3.2).toFixed(1)}" y2="${baseY}" stroke="var(--tm-border)" stroke-width="1"/>` +
+      `<polygon points="${areaPts}" fill="url(#tm-ggrad2)"/>` +
+      `<polyline points="${curvePts.join(" ")}" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>` +
+      `<g id="tg-g-mark"></g>${dots}</svg>`;
+
+    return `<section class="tm-box">${hdr}<div class="tm-gauss-wrap">${svg}</div></section>`;
+  }
+
+  function updateGaussMark(G, k) {
+    const mark = root.querySelector("#tg-g-mark");
+    if (!mark || !lastGauss || !lastGauss.pts.length) return;
+    if (!k) { mark.innerHTML = ""; return; }
+    const matches = lastGauss.pts.filter(p => p.key === k && (!G.hoverPeriod || !p.pkey || p.pkey === G.hoverPeriod));
+    if (!matches.length) { mark.innerHTML = ""; return; }
+    const baseY = lastGauss.PT + lastGauss.ch;
+    mark.innerHTML = matches.map((p, idx) => {
+      const x = p.x.toFixed(1), y = p.y.toFixed(1);
+      const zStr = (p.z >= 0 ? "+" : "−") + Math.abs(p.z).toFixed(2) + "σ";
+      const valStr = (p.val > 0 ? "+" : p.val < 0 ? "−" : "") + Math.abs(Math.round(p.val)) + "%";
+      const lbl = idx === 0
+        ? `<text x="${x}" y="${Math.max(14, lastGauss.PT - 14)}" text-anchor="${p.z < -2.1 ? "start" : p.z > 2.1 ? "end" : "middle"}" fill="${p.color}" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">${esc(p.label)} (${zStr} · ${valStr})</text>`
+        : "";
+      return `<line x1="${x}" y1="${Math.max(18, lastGauss.PT - 8)}" x2="${x}" y2="${baseY}" stroke="${p.color}" stroke-width="2" opacity="0.9"/>` +
+        `${lbl}<circle cx="${x}" cy="${y}" r="6.5" fill="${p.color}" stroke="#fff" stroke-width="2"/>`;
+    }).join("");
+  }
+
   function applyHighlight(G) {
-    const k = G.pin;
+    const k = G.hover || G.pin;
     root.querySelectorAll("li[data-gk]").forEach(li => {
       li.classList.toggle("on", !!k && li.dataset.gk === k);
     });
@@ -228,6 +374,7 @@
       row.classList.toggle("hl", !!k && row.dataset.gk === k);
     });
     root.classList.toggle("has-hl", !!k);
+    updateGaussMark(G, k);
   }
 
   function render() {
@@ -246,20 +393,20 @@
 
     const toolbarHtml =
       `<div class="g-toolbar">` +
-        `<div class="g-opts">` +
-          `<div class="seg" role="group" aria-label="Agrupación">` +
-            `<button type="button" data-gt="monthly" class="${!isWeekly ? "on" : ""}">Por mes</button>` +
-            `<button type="button" data-gt="weekly" class="${isWeekly ? "on" : ""}">Por semana</button>` +
-          `</div>` +
-          `<div class="seg" role="group" aria-label="Vista interna">` +
-            `<button type="button" data-gs="rankings" class="${!isChartsSub ? "on" : ""}">Rankings</button>` +
-            `<button type="button" data-gs="charts" class="${isChartsSub ? "on" : ""}">Titulares y medios</button>` +
-          `</div>` +
-        `</div>` +
-        (!isChartsSub ? `<div class="g-opts">` +
-          `<button type="button" class="g-tg ${G.alias ? "on" : ""}" data-ga="alias">Consolidar alias <b>${G.alias ? "ON" : "OFF"}</b></button>` +
-          `<button type="button" class="g-tg ${G.noise ? "on" : ""}" data-ga="noise">Ocultar ruido <b>${G.noise ? "ON" : "OFF"}</b></button>` +
-          (G.pin ? `<button type="button" class="g-tg on" data-gclear>✕ Quitar resaltado</button>` : "") +
+      `<div class="g-opts">` +
+      `<div class="seg" role="group" aria-label="Agrupación">` +
+      `<button type="button" data-gt="monthly" class="${!isWeekly ? "on" : ""}">Por mes</button>` +
+      `<button type="button" data-gt="weekly" class="${isWeekly ? "on" : ""}">Por semana</button>` +
+      `</div>` +
+      `<div class="seg" role="group" aria-label="Vista interna">` +
+      `<button type="button" data-gs="rankings" class="${!isChartsSub ? "on" : ""}">Rankings</button>` +
+      `<button type="button" data-gs="charts" class="${isChartsSub ? "on" : ""}">Titulares y medios</button>` +
+      `</div>` +
+      `</div>` +
+      (!isChartsSub ? `<div class="g-opts">` +
+        `<button type="button" class="g-tg ${G.alias ? "on" : ""}" data-ga="alias">Consolidar alias <b>${G.alias ? "ON" : "OFF"}</b></button>` +
+        `<button type="button" class="g-tg ${G.noise ? "on" : ""}" data-ga="noise">Ocultar ruido <b>${G.noise ? "ON" : "OFF"}</b></button>` +
+        (G.pin ? `<button type="button" class="g-tg on" data-gclear>✕ Quitar resaltado</button>` : "") +
         `</div>` : "") +
       `</div>`;
 
@@ -330,41 +477,49 @@
       const top8 = b.top8;
 
       const rows = top8.length
-        ? top8.map(item =>
-            `<li data-gk="${esc(item.key)}" title="Presente en ${item.mediaSet.size} de ${b.mediaSet.size} medios">` +
-            `<span>${esc(item.name)}</span><b>${fmt(item.count)}</b></li>`
-          ).join("")
+        ? top8.map(item => {
+          const sent = item.sentAvg != null
+            ? `<span class="tm-s ${item.sentAvg <= -25 ? "r" : item.sentAvg >= 25 ? "g" : "n"}" style="margin-left:auto" title="Sentimiento promedio de ${item.sentN} titular(es) asociado(s)">${item.sentAvg > 0 ? "+" : item.sentAvg < 0 ? "−" : ""}${Math.abs(item.sentAvg)}%</span>`
+            : "";
+          return `<li data-gk="${esc(item.key)}" title="Presente en ${item.mediaSet.size} de ${b.mediaSet.size} medios">` +
+            `<span>${esc(item.name)}</span>${sent}<b>${fmt(item.count)}</b></li>`;
+        }).join("")
         : `<li class="empty">Sin entidades</li>`;
 
-      return `<article class="month-card">` +
+      return `<article class="month-card" data-gper="${esc(b.key)}">` +
         `<h3>${esc(label)}</h3>` +
         `<small>${fmt(b.count)} titulares · ${b.mediaSet.size} medios${partial ? ` · ${isWeekly ? "semana" : "mes"} ${isCurrent ? "en curso" : "parcial"}` : ""}</small>` +
         `<ol>${rows}</ol></article>`;
     }).join("") || `<p class="ps">No hay datos ${isWeekly ? "semanales" : "mensuales"} disponibles.</p>`;
 
+    const gauss = buildGauss(periods, isWeekly);
+    lastGauss = gauss;
+    lastViewData = { periods, stats, isWeekly, names: new Map(stats.map(s => [s.key, s.name])) };
+
     root.innerHTML = toolbarHtml +
       `<section class="tm-box tm-hero">` +
-        `<div class="tm-boxh">` +
-          `<div>` +
-            `<div class="tm-pills"><span class="tm-pill a">Resumen ejecutivo</span><span class="tm-pill">${cfg.badgeLabel} · ${totalPeriods} ${unitPlural}</span></div>` +
-            `<h2 class="tm-h2">Gráfico consolidado ${isWeekly ? "por semana" : "por mes"}</h2>` +
-            `<p class="tm-p">Consolida entidades entre ${cfg.scopeText(activeCount)} a lo largo de ${totalPeriods} ${unitPlural}. Haz clic en una barra para resaltarla en las tarjetas.</p>` +
-          `</div>` +
-          `<div class="tm-sw">` +
-            `<button type="button" data-gm="mentions" class="${!isPres ? "on" : ""}">Menciones totales</button>` +
-            `<button type="button" data-gm="presence" class="${isPres ? "on" : ""}">Presencia (X/${totalPeriods} ${unitPlural})</button>` +
-          `</div>` +
-        `</div>` +
-        `<div class="tm-hero-rows">${barsHtml || `<p class="ps">Sin datos.</p>`}</div>` +
+      `<div class="tm-boxh">` +
+      `<div>` +
+      `<div class="tm-pills"><span class="tm-pill a">Resumen ejecutivo</span><span class="tm-pill">${cfg.badgeLabel} · ${totalPeriods} ${unitPlural}</span></div>` +
+      `<h2 class="tm-h2">Gráfico consolidado ${isWeekly ? "por semana" : "por mes"}</h2>` +
+      `<p class="tm-p">Consolida entidades entre ${cfg.scopeText(activeCount)} a lo largo de ${totalPeriods} ${unitPlural}. Haz clic en una barra para resaltarla en las tarjetas.</p>` +
+      `</div>` +
+      `<div class="tm-sw">` +
+      `<button type="button" data-gm="mentions" class="${!isPres ? "on" : ""}">Menciones totales</button>` +
+      `<button type="button" data-gm="presence" class="${isPres ? "on" : ""}">Presencia (X/${totalPeriods} ${unitPlural})</button>` +
+      `</div>` +
+      `</div>` +
+      `<div class="tm-hero-rows">${barsHtml || `<p class="ps">Sin datos.</p>`}</div>` +
       `</section>` +
+      `${gaussHtml(gauss, isWeekly)}` +
       `<section class="panel">` +
-        `<div class="ph">` +
-          `<div>` +
-            `<div class="pt">Entidades clave ${isWeekly ? "por semana" : "por mes"} · ${cfg.titleSuffix}</div>` +
-            `<div class="ps">Top ${SHOW} consolidado de cada ${isWeekly ? "semana" : "mes"} entre ${cfg.scopeText(activeCount)}, según el ranking de OneSource</div>` +
-          `</div>` +
-        `</div>` +
-        `<div class="month-grid">${cardsHtml}</div>` +
+      `<div class="ph">` +
+      `<div>` +
+      `<div class="pt">Entidades clave ${isWeekly ? "por semana" : "por mes"} · ${cfg.titleSuffix}</div>` +
+      `<div class="ps">Top ${SHOW} consolidado de cada ${isWeekly ? "semana" : "mes"} entre ${cfg.scopeText(activeCount)}, según el ranking de OneSource</div>` +
+      `</div>` +
+      `</div>` +
+      `<div class="month-grid">${cardsHtml}</div>` +
       `</section>`;
 
     applyHighlight(G);
@@ -400,6 +555,52 @@
     }
   };
 
+  function openEntityDialog(k, pkey) {
+    if (!window.MediaDialog || !window.MediaDialog.openCustom || !lastViewData) return false;
+    const G = currentState();
+    const { periods, isWeekly, names } = lastViewData;
+    const bySrc = new Map();
+    let range = isWeekly ? "Todas las semanas" : "Todos los meses";
+    let entName = names.get(k) || k;
+
+    const addFromEnt = ent => {
+      if (!ent) return;
+      entName = ent.name || entName;
+      ent.bySrc.forEach((ids, src) => {
+        let set = bySrc.get(src);
+        if (!set) { set = new Set(); bySrc.set(src, set); }
+        ids.forEach(id => set.add(id));
+      });
+    };
+
+    if (pkey) {
+      const b = periods.find(p => p.key === pkey);
+      if (b) {
+        range = isWeekly ? weekRangeLabel(b.period) : monthLabel(b.key);
+        addFromEnt(b.top8.find(e => e.key === k) || b.entities.get(k));
+      }
+    } else {
+      periods.forEach(b => addFromEnt(b.top8.find(e => e.key === k)));
+    }
+
+    const by = [...bySrc.entries()].map(([src, ids]) => {
+      const id = Number(src.domain_id);
+      return { id, src, name: src.source, meta: META[id] || {}, ids: [...ids] };
+    });
+
+    const dlNames = new Map(names);
+    dlNames.set(k, entName);
+
+    window.MediaDialog.openCustom(k, {
+      range,
+      stats: [{ key: k, name: entName, by }],
+      names: dlNames,
+      onPin: pk => { G.pin = pk; G.hover = null; G.hoverPeriod = null; render(); },
+      onClose: () => { G.hover = null; G.hoverPeriod = null; applyHighlight(G); }
+    });
+    return true;
+  }
+
   root.addEventListener("click", e => {
     const G = currentState();
     const gt = e.target.closest("[data-gt]");
@@ -408,13 +609,36 @@
     if (gs) { G.sub = gs.dataset.gs; render(); return; }
     const gm = e.target.closest("[data-gm]");
     if (gm) { G.metric = gm.dataset.gm; render(); return; }
+    const ggauss = e.target.closest("[data-ggauss]");
+    if (ggauss) { G.gauss = ggauss.dataset.ggauss; render(); return; }
     const ga = e.target.closest("[data-ga]");
     if (ga) { G[ga.dataset.ga] = !G[ga.dataset.ga]; render(); return; }
     if (e.target.closest("[data-gclear]")) { G.pin = null; render(); return; }
     const el = e.target.closest("[data-gk]");
     if (el) {
-      G.pin = G.pin === el.dataset.gk ? null : el.dataset.gk;
-      render();
+      const card = el.closest("[data-gper]");
+      const pkey = (el.dataset.gpkey) || (card ? card.dataset.gper : null);
+      if (!openEntityDialog(el.dataset.gk, pkey)) {
+        G.pin = G.pin === el.dataset.gk ? null : el.dataset.gk;
+        render();
+      }
+    }
+  });
+  root.addEventListener("mouseover", e => {
+    const G = currentState();
+    const el = e.target.closest("[data-gk]");
+    G.hover = el ? el.dataset.gk : null;
+    const card = el && el.closest("[data-gper]");
+    G.hoverPeriod = (el && el.dataset.gpkey) || (card ? card.dataset.gper : null);
+    applyHighlight(G);
+  });
+  root.addEventListener("mouseout", e => {
+    const to = e.relatedTarget;
+    if (!to || !to.closest || !to.closest("[data-gk]")) {
+      const G = currentState();
+      G.hover = null;
+      G.hoverPeriod = null;
+      applyHighlight(G);
     }
   });
 })();

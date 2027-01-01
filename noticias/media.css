@@ -123,6 +123,15 @@
 .tm-nm{flex:1;min-width:0;font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tm-v{flex:none;font-size:12px;font-variant-numeric:tabular-nums}
 .tm-b{flex:none;padding:0 5px;border-radius:5px;font-size:9px;font-weight:600;line-height:16px;color:var(--tm-green);background:color-mix(in srgb,var(--tm-green) 16%,transparent);border:1px solid color-mix(in srgb,var(--tm-green) 38%,transparent)}
+.tm-s{flex:none;padding:0 5px;border-radius:5px;font:600 9.5px/16px "JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;border:1px solid transparent}
+.tm-s.r{color:var(--tm-red);background:color-mix(in srgb,var(--tm-red) 14%,transparent);border-color:color-mix(in srgb,var(--tm-red) 35%,transparent)}
+.tm-s.g{color:var(--tm-green);background:color-mix(in srgb,var(--tm-green) 14%,transparent);border-color:color-mix(in srgb,var(--tm-green) 35%,transparent)}
+.tm-s.n{color:var(--tm-mut);background:color-mix(in srgb,var(--tm-mut) 12%,transparent);border-color:var(--tm-border)}
+.tm-gauss-wrap{position:relative;width:100%;height:190px;margin-top:4px}
+.tm-gauss-svg{width:100%;height:100%;display:block;overflow:visible}
+.tm-gp{cursor:pointer;transition:r .15s,opacity .15s}
+.tm-gp:hover{opacity:1}
+.tm-gauss-empty{padding:28px 12px;text-align:center;color:var(--tm-dim);font-size:12px}
 .tm-row.hl{background:color-mix(in srgb,var(--tm-amber) 15%,transparent);border-color:color-mix(in srgb,var(--tm-amber) 65%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--tm-amber) 25%,transparent)}
 .tm-row:focus-visible,.tm-cc:focus-visible,.tm-tg:focus-visible,.tm-go:focus-visible{outline:2px solid var(--tm-amber);outline-offset:1px}
 .mx-view.has-hl .tm-row[data-k]:not(.hl){opacity:.24}

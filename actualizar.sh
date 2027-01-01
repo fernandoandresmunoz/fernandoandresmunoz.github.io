@@ -39,6 +39,25 @@ if [ -f .env ]; then set -a; . ./.env; set +a; fi
 PY="$DIR/venv/bin/python3"
 [ -x "$PY" ] || PY="$(command -v python3)"
 
+# Incrementa el número de build (0.0.1 -> 0.0.2 ...) y lo refleja en los footers estáticos
+BUILD_VER=$("$PY" -c '
+import os, re
+p = "version.txt"
+ver = open(p).read().strip() if os.path.exists(p) else "0.0.0"
+parts = [int(x) for x in ver.split(".")]
+while len(parts) < 3: parts.append(0)
+parts[-1] += 1
+new_ver = ".".join(str(x) for x in parts)
+open(p, "w").write(new_ver + "\n")
+for hf in ("mercados.html", "noticias/index.html"):
+    if os.path.exists(hf):
+        c = open(hf, encoding="utf-8").read()
+        c2 = re.sub(r"Build v[0-9]+\.[0-9]+\.[0-9]+", f"Build v{new_ver}", c)
+        if c2 != c: open(hf, "w", encoding="utf-8").write(c2)
+print(new_ver)
+')
+echo "Build v$BUILD_VER"
+
 echo "Generando libros..."
 "$PY" script_generator.py
 
@@ -55,7 +74,7 @@ if ! "$PY" -c 'import json, sys; sys.exit(0 if json.load(open("libros.json"))["t
 fi
 
 # Solo lo publicable (nunca venv ni .env). -A incluye las imágenes nuevas y las borradas.
-git add -A -- *.json *.html sitemap.xml robots.txt imagenes producto detalle noticias
+git add -A -- *.json *.html sitemap.xml robots.txt version.txt imagenes producto detalle noticias
 if git diff --cached --quiet; then
   echo "Sin cambios; nada que publicar."
   exit 0
